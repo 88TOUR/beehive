@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Container from '@/components/ui/Container';
 import { site } from '@/content/site';
 
@@ -6,20 +7,20 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-yellow-500/20 bg-black/95 backdrop-blur-lg">
       <Container>
         <div className="flex h-20 items-center gap-4">
-          <a href="#" className="flex items-baseline gap-3 font-bold">
+          <Link href="/" className="flex items-baseline gap-3 font-bold">
             <span className="text-2xl text-yellow-400">{site.name}</span>
             <span className="text-xs text-yellow-500/70 uppercase tracking-wider">{site.type}</span>
-          </a>
+          </Link>
 
           <nav className="ml-8 hidden items-center gap-6 text-sm text-white/80 md:flex">
             {site.nav.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 className="hover:text-yellow-400 transition-colors font-medium"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
 

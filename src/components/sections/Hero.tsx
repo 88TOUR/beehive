@@ -37,14 +37,7 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Slogan */}
-          {site.hero.slogan && (
-            <div className="mb-6 max-w-3xl">
-              <p className="text-2xl font-light italic text-white sm:text-3xl lg:text-4xl">
-                {site.hero.slogan}
-              </p>
-            </div>
-          )}
+
 
           {/* Subheadline */}
           <p className="mb-12 max-w-2xl text-lg text-white/70 sm:text-xl">

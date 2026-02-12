@@ -5,11 +5,9 @@ export default function Values() {
   return (
     <section id="values" className="border-t border-yellow-500/20 bg-black py-24">
       <Container>
-        <div className="flex items-end justify-between gap-6">
+        <div className="flex items-end">
           <h2 className="text-3xl font-bold text-yellow-400">{site.values.title}</h2>
-          {site.values.subtitle && (
-            <p className="text-4xl font-black text-yellow-400/30 tracking-[0.5em]">{site.values.subtitle}</p>
-          )}
+
         </div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
