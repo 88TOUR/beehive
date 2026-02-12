@@ -1,6 +1,8 @@
 import Container from '@/components/ui/Container';
 import { site } from '@/content/site';
 
+import BeeHiveLogo from '@/components/ui/BeeHiveLogo';
+
 export default function Hero() {
   return (
     <section className="relative min-h-screen bg-black flex items-center justify-center overflow-hidden">
@@ -20,21 +22,19 @@ export default function Hero() {
           </div>
 
           {/* Large BeeHive Logo/Wordmark */}
-          <div className="mt-12 mb-8">
-            <h1 className="text-7xl font-black tracking-tight text-yellow-400 sm:text-8xl lg:text-9xl">
-              <span className="inline-block drop-shadow-[0_0_40px_rgba(255,215,0,0.4)]">
-                {site.hero.headline}
-              </span>
-            </h1>
-
-            {/* Decorative elements around logo */}
-            <div className="relative mt-4 flex items-center justify-center gap-4 text-yellow-400/60">
-              <span className="text-3xl">✦</span>
-              <div className="h-px w-16 bg-yellow-400/30" />
-              <span className="text-2xl">✧</span>
-              <div className="h-px w-16 bg-yellow-400/30" />
-              <span className="text-3xl">✦</span>
+          <div className="mt-8 mb-4 w-full max-w-4xl mx-auto flex items-center justify-center">
+            <div className="w-full h-40 sm:h-56 lg:h-64 relative">
+              <BeeHiveLogo className="w-full h-full drop-shadow-[0_0_40px_rgba(255,215,0,0.4)]" />
             </div>
+          </div>
+
+          {/* Decorative elements around logo */}
+          <div className="relative mt-4 flex items-center justify-center gap-4 text-yellow-400/60">
+            <span className="text-3xl">✦</span>
+            <div className="h-px w-16 bg-yellow-400/30" />
+            <span className="text-2xl">✧</span>
+            <div className="h-px w-16 bg-yellow-400/30" />
+            <span className="text-3xl">✦</span>
           </div>
 
 
@@ -62,6 +62,6 @@ export default function Hero() {
           </div>
         </div>
       </Container>
-    </section>
+    </section >
   );
 }
