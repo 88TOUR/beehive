@@ -41,7 +41,7 @@ export default function Banner() {
     <section className="pt-6">
       <Container>
         <div
-          className="relative overflow-hidden rounded-3xl border border-black/10"
+          className="relative overflow-hidden rounded-3xl border-2 border-yellow-500/30"
           onMouseEnter={() => (pausedRef.current = true)}
           onMouseLeave={() => (pausedRef.current = false)}
         >
@@ -95,7 +95,7 @@ export default function Banner() {
                       {cta ? (
                         <a
                           href={cta.href}
-                          className="mt-6 inline-flex rounded-full bg-white px-6 py-3 text-sm font-semibold text-black hover:opacity-90"
+                          className="mt-6 inline-flex rounded-full bg-yellow-400 px-6 py-3 text-sm font-bold text-black hover:bg-yellow-300 transition-all hover:scale-105"
                         >
                           {cta.label}
                         </a>

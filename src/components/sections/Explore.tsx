@@ -29,19 +29,19 @@ export default function Explore() {
   }, [activeTab]);
 
   return (
-    <section id="works" className="py-10">
+    <section id="works" className="py-10 bg-black">
       <Container>
-        <div className="rounded-3xl border border-black/10 bg-white p-6 md:p-10">
+        <div className="rounded-3xl border-2 border-yellow-500/30 bg-black p-6 md:p-10">
           {/* Header */}
           <div className="flex flex-col gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-black/5 px-3 py-1 text-xs text-black/60">
+              <div className="inline-flex items-center gap-2 rounded-full bg-yellow-400/10 px-3 py-1 text-xs text-yellow-400 font-bold">
                 <span>GACHI 탐색</span>
               </div>
-              <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">
+              <h2 className="mt-3 text-2xl font-bold tracking-tight md:text-3xl text-yellow-400">
                 같이 만드는 가치, 펀딩으로 확인하세요
               </h2>
-              <p className="mt-2 max-w-2xl text-sm text-black/60">
+              <p className="mt-2 max-w-2xl text-sm text-white/60">
                 전체, 클래스, 프로덕트 탭에서 GACHI의 프로젝트를 탐색할 수 있어요.
               </p>
             </div>
@@ -49,14 +49,14 @@ export default function Explore() {
             <div>
               <a
                 href="#contact"
-                className="inline-flex rounded-full bg-black px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+                className="inline-flex rounded-full bg-yellow-400 px-4 py-2 text-sm font-bold text-black hover:bg-yellow-300 transition-all hover:scale-105"
               >
                 펀딩 문의
               </a>
             </div>
           </div>
 
-          <div className="mt-8 h-px w-full bg-black/10" />
+          <div className="mt-8 h-px w-full bg-yellow-500/20" />
 
           {/* Tabs */}
           <div className="mt-6 flex flex-wrap gap-2">
@@ -73,10 +73,10 @@ export default function Explore() {
                     });
                   }}
                   className={[
-                    'rounded-full border px-4 py-2 text-sm transition',
+                    'rounded-full border px-4 py-2 text-sm transition font-bold',
                     active
-                      ? 'border-black bg-black text-white'
-                      : 'border-black/10 bg-white text-black/70 hover:bg-black/[0.03]',
+                      ? 'border-yellow-400 bg-yellow-400 text-black'
+                      : 'border-yellow-400/30 bg-yellow-400/5 text-white/70 hover:bg-yellow-400/10',
                   ].join(' ')}
                 >
                   {t}
@@ -98,7 +98,7 @@ export default function Explore() {
                   data-card={idx === 0 ? '1' : undefined}
                   className="w-[280px] flex-none snap-start sm:w-[320px]"
                 >
-                  <div className="relative overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm transition hover:shadow-md">
+                  <div className="relative overflow-hidden rounded-3xl border-2 border-yellow-400/20 bg-black shadow-sm transition hover:shadow-md hover:border-yellow-400/40">
                     <a href={it.href ?? '#'} className="block">
                       <img
                         src={it.image}
@@ -109,18 +109,18 @@ export default function Explore() {
 
                     {/* type 뱃지: 데이터에 type이 있으면 표시, 없으면 activeTab 기반 */}
                     {'type' in (it as any) ? (
-                      <div className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1 text-xs font-medium text-black backdrop-blur">
+                      <div className="absolute left-4 top-4 rounded-full bg-yellow-400 px-3 py-1 text-xs font-bold text-black backdrop-blur">
                         {(it as any).type}
                       </div>
                     ) : activeTab !== '전체' ? (
-                      <div className="absolute left-4 top-4 rounded-full bg-white/85 px-3 py-1 text-xs font-medium text-black backdrop-blur">
+                      <div className="absolute left-4 top-4 rounded-full bg-yellow-400 px-3 py-1 text-xs font-bold text-black backdrop-blur">
                         {activeTab}
                       </div>
                     ) : null}
 
                     <button
                       type="button"
-                      className="absolute bottom-4 right-4 grid h-12 w-12 place-items-center rounded-full bg-black/45 text-white backdrop-blur hover:bg-black/55"
+                      className="absolute bottom-4 right-4 grid h-12 w-12 place-items-center rounded-full bg-yellow-400/90 text-black backdrop-blur hover:bg-yellow-400 font-bold"
                       aria-label="like"
                     >
                       ♡
@@ -128,17 +128,17 @@ export default function Explore() {
                   </div>
 
                   <a href={it.href ?? '#'} className="mt-4 block">
-                    <h3 className="text-lg font-semibold leading-snug">{it.title}</h3>
+                    <h3 className="text-lg font-bold leading-snug text-white">{it.title}</h3>
                   </a>
 
                   <div className="mt-4 flex items-end justify-between gap-3">
                     <div className="flex items-baseline gap-3">
-                      <div className="text-2xl font-semibold text-emerald-600">
+                      <div className="text-2xl font-black text-yellow-400">
                         {it.percent}%
                       </div>
-                      <div className="text-lg font-semibold">{formatKRW(it.amount)}</div>
+                      <div className="text-lg font-bold text-white">{formatKRW(it.amount)}</div>
                     </div>
-                    <div className="rounded-md bg-black/5 px-3 py-2 text-sm text-black/60">
+                    <div className="rounded-md bg-yellow-400/10 px-3 py-2 text-sm text-yellow-400/80 font-medium">
                       {it.daysLeft}일 남음
                     </div>
                   </div>
@@ -146,7 +146,7 @@ export default function Explore() {
               ))}
 
               {items.length === 0 ? (
-                <div className="text-sm text-black/60">표시할 항목이 없어요.</div>
+                <div className="text-sm text-white/60">표시할 항목이 없어요.</div>
               ) : null}
             </div>
           </div>

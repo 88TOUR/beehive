@@ -14,7 +14,11 @@ export default function FundingExplore() {
   // 로컬 좋아요 토글(나중에 서버 연동 가능)
   const [likedMap, setLikedMap] = useState<Record<string, boolean>>({});
 
-  const items = useMemo(() => funding.items, []);
+  type FundingItem = (typeof funding)[keyof typeof funding][number];
+
+  const items = useMemo<FundingItem[]>(() => {
+    return (Object.values(funding) as readonly (readonly FundingItem[])[]).flat();
+  }, []);
 
   const toggleLike = (id: string) => {
     setLikedMap((m) => ({ ...m, [id]: !m[id] }));
@@ -72,45 +76,45 @@ export default function FundingExplore() {
               const liked = likedMap[it.id] ?? it.liked;
               return (
                 <article className="w-[280px] flex-none sm:w-[320px] snap-start">
-                    {/* image */}
-                    <div className="relative overflow-hidden rounded-3xl border border-black/10 bg-white">
-                        <a href={it.href}>
-                        <img
-                            src={it.image}
-                            alt={it.title}
-                            className="h-[200px] w-full object-cover sm:h-[220px]"
-                        />
-                        </a>
-
-                        <button
-                        type="button"
-                        onClick={() => toggleLike(it.id)}
-                        className="absolute bottom-4 right-4 grid h-12 w-12 place-items-center rounded-full bg-black/45 text-white backdrop-blur hover:bg-black/55"
-                        >
-                        {liked ? '♥' : '♡'}
-                        </button>
-                    </div>
-
-                    {/* title */}
-                    <a href={it.href} className="mt-4 block">
-                        <h3 className="text-lg font-semibold leading-snug">{it.title}</h3>
+                  {/* image */}
+                  <div className="relative overflow-hidden rounded-3xl border border-black/10 bg-white">
+                    <a href={it.href}>
+                      <img
+                        src={it.image}
+                        alt={it.title}
+                        className="h-[200px] w-full object-cover sm:h-[220px]"
+                      />
                     </a>
 
-                    {/* meta */}
-                    <div className="mt-4 flex items-end justify-between gap-3">
-                        <div className="flex items-baseline gap-3">
-                        <div className="text-2xl font-semibold text-emerald-500">
-                            {it.percent}%
-                        </div>
-                        <div className="text-lg font-semibold">
-                            {formatKRW(it.amount)}
-                        </div>
-                        </div>
-                        <div className="rounded-md bg-black/5 px-3 py-2 text-sm text-black/60">
-                        {it.daysLeft}일 남음
-                        </div>
+                    <button
+                      type="button"
+                      onClick={() => toggleLike(it.id)}
+                      className="absolute bottom-4 right-4 grid h-12 w-12 place-items-center rounded-full bg-black/45 text-white backdrop-blur hover:bg-black/55"
+                    >
+                      {liked ? '♥' : '♡'}
+                    </button>
+                  </div>
+
+                  {/* title */}
+                  <a href={it.href} className="mt-4 block">
+                    <h3 className="text-lg font-semibold leading-snug">{it.title}</h3>
+                  </a>
+
+                  {/* meta */}
+                  <div className="mt-4 flex items-end justify-between gap-3">
+                    <div className="flex items-baseline gap-3">
+                      <div className="text-2xl font-semibold text-emerald-500">
+                        {it.percent}%
+                      </div>
+                      <div className="text-lg font-semibold">
+                        {formatKRW(it.amount)}
+                      </div>
                     </div>
-                    </article>
+                    <div className="rounded-md bg-black/5 px-3 py-2 text-sm text-black/60">
+                      {it.daysLeft}일 남음
+                    </div>
+                  </div>
+                </article>
               );
             })}
           </div>

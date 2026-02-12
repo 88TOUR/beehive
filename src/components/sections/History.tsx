@@ -3,29 +3,29 @@ import { site } from '@/content/site';
 
 export default function History() {
   return (
-    <section id="history" className="border-t border-white/10 py-20">
+    <section id="history" className="border-t border-yellow-500/20 py-24 bg-black">
       <Container>
-        <h2 className="text-xl font-semibold">{site.history.title}</h2>
+        <h2 className="text-3xl font-bold text-yellow-400">{site.history.title}</h2>
 
         <div className="mt-10 space-y-6">
           {site.history.items.map((h) => (
-            <div key={h.year} className="rounded-2xl border border-white/10 bg-white/5 p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <div className="text-sm text-black/60">{h.year}</div>
-                <div className="text-base font-medium">{h.title}</div>
+            <div key={h.year} className="rounded-2xl border-2 border-yellow-400/20 bg-yellow-400/5 p-8">
+              <div className="flex flex-wrap items-baseline gap-4">
+                <div className="text-4xl font-black text-yellow-400">{h.year}</div>
+                <div className="text-xl font-bold text-white">{h.title}</div>
               </div>
 
-              <ul className="mt-4 space-y-2 text-sm text-black/70">
+              <ul className="mt-6 space-y-3 text-sm text-white/70">
                 {h.bullets.map((b) => (
-                  <li key={b} className="flex gap-2">
-                    <span className="mt-1 text-black/40">•</span>
+                  <li key={b} className="flex gap-3">
+                    <span className="mt-1 text-yellow-400 font-bold">•</span>
                     <span>{b}</span>
                   </li>
                 ))}
               </ul>
 
               {h.quote ? (
-                <div className="mt-5 border-t border-white/10 pt-4 text-sm text-black/60">
+                <div className="mt-6 border-t border-yellow-400/20 pt-5 text-sm text-yellow-400/80 italic">
                   {h.quote}
                 </div>
               ) : null}
