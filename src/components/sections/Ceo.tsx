@@ -1,4 +1,10 @@
 import Container from '@/components/ui/Container';
+import localFont from 'next/font/local';
+
+const yeonwoo = localFont({
+  src: '../../app/fonts/Yeonwoo.ttf',
+  display: 'swap',
+});
 
 export default function Ceo() {
   return (
@@ -49,7 +55,7 @@ export default function Ceo() {
                   기회도 없고,
                 </p>
                 <p>
-                  그때, 많은 청년들이 시작조차<br />
+                  그때 많은 청년들이 시작조차<br />
                   어려워한다는 것을 느꼈습니다.<br />
                   그래서 비하이브를 만들었습니다.
                 </p>
@@ -63,16 +69,16 @@ export default function Ceo() {
                   프로젝트로 남는 구조.
                 </p>
                 <div className="pt-3">
-                  <p className="text-white font-medium text-lg mb-1">
+                  <p className="text-white font-bold text-lg mb-1">
                     우리는 특별한 사람을 찾지 않습니다.
                   </p>
-                  <p className="text-white font-medium text-lg">
-                    지금 해보려는 사람을 찾습니다.
+                  <p className="text-white font-bold text-lg">
+                    지금 우리와 함께할 사람을 찾습니다.
                   </p>
                 </div>
 
-                <div className="pt-8 text-sm text-gray-500 font-medium">
-                  — 대표 이경훈
+                <div className={`pt-8 text-3xl text-gray-500 ${yeonwoo.className}`}>
+                  대표 이경훈
                 </div>
               </div>
             </div>
