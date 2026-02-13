@@ -7,7 +7,7 @@ export default function Services() {
       <Container>
         <h2 className="text-3xl font-bold text-yellow-400">{site.services.title}</h2>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {site.services.items.map((s) => (
             <div key={s.title} className="rounded-2xl border-2 border-yellow-400/20 bg-yellow-400/5 p-8 hover:border-yellow-400/40 transition-all">
               <div className="text-xl font-bold text-yellow-400">{s.title}</div>

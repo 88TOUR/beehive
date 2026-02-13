@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Chewy } from "next/font/google";
+import { Geist, Geist_Mono, Pacifico } from "next/font/google";
 import Footer from '@/components/layout/Footer';
 import "./globals.css";
 
@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const chewy = Chewy({
+const pacifico = Pacifico({
   weight: "400",
-  variable: "--font-chewy",
+  variable: "--font-pacifico",
   subsets: ["latin"],
 });
 
@@ -35,7 +35,7 @@ export default function RootLayout({
         <link rel="stylesheet" as="style" crossOrigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${chewy.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable} antialiased`}
       >
         {children}
         <Footer />

@@ -1,20 +1,19 @@
 export const site = {
-  name: 'GACHI',
-  nameKo: '같이',
-  type: 'Strategic Branding Agency',
+  name: 'BEEHIVE',
+  nameKo: '비하이브',
+  type: 'Crowdfunding Platform',
 
   hero: {
-    badge: 'Strategic Branding Agency',
-    headline: '같이 만드는 가치',
-    subheadline:
-      '다듬어지지 않은 가능성에 주목하다 - 각자의 빛이 모여, 하나의 가치가 되다',
-    ctaPrimary: { label: '프로젝트 보기', href: '#works' },
-    ctaSecondary: { label: '문의하기', href: '#contact' },
+    badge: 'Experience-based Crowdfunding',
+    headline: 'Burning Ideas, Earning Values, Enabling Growth.',
+    subheadline: '아이디어를 불태우고, 가치를 만들어내며, 성장을 가능하게 합니다',
+    ctaPrimary: { label: 'View Projects ->', href: '#works' },
+    ctaSecondary: { label: 'Contact Us', href: '#contact' },
     imageAlt: 'Jewel',
   },
 
   oneLiner:
-    '2019년 설립된 GACHI는 청년과 크리에이터의 가능성을 발견하고, 협업과 문화를 통해 가치를 만들어온 전략적 브랜딩 에이전시입니다.',
+    'BEEHIVE는 아이디어를 실행 가능한 경험으로 만드는 크라우드펀딩 플랫폼입니다.',
 
   nav: [
     { label: 'About', href: '/about' },
@@ -23,44 +22,62 @@ export const site = {
   ],
 
   about: {
-    title: '원석 같은 가능성을, 보석 같은 경험으로',
+    title: 'About BEEHIVE',
+    intro: 'BEEHIVE는 청년과 크리에이터가 아이디어에 가능성을 두고, 펀딩·콘텐츠·커뮤니티로 연결하는 경험 중심 크라우드펀딩 플랫폼입니다.',
     paragraphs: [
-      'GACHI는 아직 다듬어지지 않은 원석 같은 청년과 크리에이터의 역량을 발견하고, 그 안에 숨겨진 고유한 빛을 세공해 세상에 드러내는 전략적 크리에이티브 파트너입니다.',
-      '다양한 프로젝트와 협업을 통해, 각자의 아이디어와 열정이 조금씩 다듬어져 하나의 빛나는 경험으로 완성됩니다.',
-      'GACHI에서 함께하며, 당신 속에 숨겨진 원석 같은 가능성을 직접 발견하고 빛내 보세요.',
+      '좋은 아이디어가 있어도 시작이 어렵거나, 혼자서는 끝까지 운영하기 힘든 경우가 많습니다. BEEHIVE는 이런 현실적인 문제에서 출발했습니다.',
+      '우리가 하는 일은 단순합니다. 아이디어를 혼자서 하지 않게 만드는 것! BEEHIVE는 펀딩·콘텐츠·커뮤니티를 하나의 흐름으로 묶어 초보자도 실제로 실행 가능한 구조를 제공합니다.',
+      '덕분에 참여자는 “올려보고 끝”이 아니라 해보고, 배우고, 다음을 준비할 수 있습니다.',
     ],
+    problems: [
+      '어떻게 시작해야 할지 모르는 막막함',
+      '펀딩 구조 설계와 콘텐츠 제작의 어려움',
+      '혼자서는 끝까지 운영하기 힘든 현실',
+    ],
+    vision: {
+      title: 'BEEHIVE의 지향점',
+      description: '꿈을 키워주는 회사’라기보다 아이디어를 실제로 실행해볼 수 있게 만드는 플랫폼이 되고자 합니다. 잘 되면 다음 단계로, 안 되면 이유를 알 수 있게. 그렇게 시도 자체의 허들을 낮추는 것이 BEEHIVE의 역할이라고 생각합니다.',
+      keyword: '실행 · 경험 · 연결'
+    }
   },
 
   values: {
-    title: 'Core Values',
+    title: 'BEEHIVE 가치',
     items: [
-      { key: 'G', title: 'Growth (성장)', desc: '개인의 가능성을 실질적인 역량과 성과로 확장합니다.' },
-      { key: 'A', title: 'Art & Culture (문화/예술)', desc: '문화와 예술을 통해 사회와 연결되는 창의적 경험을 만듭니다.' },
-      { key: 'C', title: 'Creativity (창의)', desc: '다양한 아이디어와 개성이 협업을 통해 새로운 가치를 만들도록 설계합니다.' },
-      { key: 'H', title: 'Horizon (미래/지평)', desc: '단기 성과를 넘어, 개인과 커뮤니티의 장기적인 성장 경로를 설계합니다.' },
-      { key: 'I', title: 'Innovation (혁신/배움)', desc: '학습과 실험을 통해 새로운 협업 모델과 성장 방식을 지속적으로 만들어갑니다.' },
+      { key: '1', title: '실행 가능성', desc: '멋진 말보다, 실제로 할 수 있는 구조가 중요하다고 봅니다. 그래서 BEEHIVE는 항상 “이게 지금 가능한가?”를 먼저 고민합니다.' },
+      { key: '2', title: '실패 확률을 낮추는 설계', desc: '성공을 보장하진 않지만, 아무 준비 없이 던져지는 일은 없게 합니다.' },
+      { key: '3', title: '혼자 하지 않게 하는 구조', desc: '개인이 모든 걸 떠안는 방식은 오래가기 어렵습니다. 플랫폼은 그 부담을 나누는 역할을 해야 한다고 생각합니다.' },
+      { key: '4', title: '결과가 남는 경험', desc: '성공이든 실패든, 다음에 써먹을 수 있는 경험과 기록이 남아야 의미가 있습니다.' },
     ],
     footnote:
-      '누구나 참여할 수 있는 GACHI의 공간에서는, 작은 시도 하나하나도 가치 있는 성과와 성장으로 연결됩니다.',
+      'BEEHIVE는 아이디어를 실행으로, 경험을 자산으로 만듭니다.',
   },
 
   services: {
-    title: 'What to do',
+    title: '하는 일',
     items: [
       {
-        title: '클래스 (Class)',
+        title: '펀딩 구조 설계',
         bullets: [
-          '청년·크리에이터 대상 실전형 클래스 및 워크숍 운영',
-          '브랜딩·콘텐츠·기획 중심 프로젝트 기반 학습',
-          '협업을 통한 결과물 중심 교육 설계',
+          '막막한 펀딩 시작을 돕는 가이드',
+          '실현 가능한 목표 설정 지원',
+          '단계별 실행 로드맵 제공',
         ],
       },
       {
-        title: '프로덕트 (Product)',
+        title: '콘텐츠 기준 제시',
         bullets: [
-          '데이터 기반 인재 리포트 및 성장 분석 도구',
-          '교육·협업 프로그램 패키지화',
-          '기관·브랜드 맞춤형 솔루션 제공',
+          '설득력 있는 상세페이지 구성',
+          '매력적인 스토리텔링 전략',
+          '필수 콘텐츠 제작 가이드',
+        ],
+      },
+      {
+        title: '커뮤니티 운영',
+        bullets: [
+          '같은 단계의 메이커들과 함께 성장',
+          '운영 노하우 공유 및 네트워킹',
+          '지속 가능한 창작 생태계 조성',
         ],
       },
     ],
@@ -125,7 +142,7 @@ export const site = {
 
   contact: {
     title: 'Contact',
-    email: 'hello@gachi.co',
+    email: 'hello@beehive.co',
     note: '프로젝트 및 협업 문의는 메일로 연락 주세요.',
   },
 };
@@ -136,7 +153,7 @@ export const site = {
 
 
 export const explore = {
-  tabs: ['전체', '클래스', '프로덕트'],
+  tabs: ['전체', '클래스', '프로덕트', '소셜리티'],
 } as const;
 
 export const exploreFunding = {
@@ -144,6 +161,7 @@ export const exploreFunding = {
     {
       id: 'class-1',
       title: '열일곱살의 버킷리스트 - 17번',
+      creator: '상상유니브',
       image: '/images/banner-3.jpg',
       percent: 131,
       amount: 6594160,
@@ -153,10 +171,21 @@ export const exploreFunding = {
     {
       id: 'class-2',
       title: '청년 크리에이터 브랜딩 클래스',
+      creator: 'GACHI',
       image: '/images/banner-3.jpg',
       percent: 82,
       amount: 2140000,
       daysLeft: 21,
+      href: '#contact',
+    },
+    {
+      id: 'class-3',
+      title: '나만의 사이드 프로젝트 시작하기',
+      creator: '프로젝트 A',
+      image: '/images/banner-2.avif',
+      percent: 45,
+      amount: 150000,
+      daysLeft: 40,
       href: '#contact',
     },
   ],
@@ -164,6 +193,7 @@ export const exploreFunding = {
     {
       id: 'product-1',
       title: 'GACHI 성장 리포트',
+      creator: 'GACHI',
       image: '/images/banner-3.jpg',
       percent: 74,
       amount: 1240000,
@@ -173,47 +203,67 @@ export const exploreFunding = {
     {
       id: 'product-2',
       title: '협업 프로젝트 운영 툴킷',
+      creator: '워크툴즈',
       image: '/images/banner-3.jpg',
       percent: 119,
       amount: 3300000,
       daysLeft: 9,
       href: '#contact',
     },
+    {
+      id: 'product-3',
+      title: '크리에이터 굿즈 패키지',
+      creator: '굿즈랩',
+      image: '/images/banner-1.jpg',
+      percent: 210,
+      amount: 5200000,
+      daysLeft: 3,
+      href: '#contact',
+    },
+  ],
+  소셜리티: [
+    {
+      id: 'social-1',
+      title: '성수동 인사이트 투어 & 네트워킹',
+      creator: '인사이트 클럽',
+      image: '/images/banner-2.avif',
+      percent: 95,
+      amount: 450000,
+      daysLeft: 5,
+      href: '#contact',
+    },
+    {
+      id: 'social-2',
+      title: '스타트업 창업가 저녁 모임',
+      creator: '파운더스',
+      image: '/images/banner-1.jpg',
+      percent: 60,
+      amount: 300000,
+      daysLeft: 14,
+      href: '#contact',
+    },
+    {
+      id: 'social-3',
+      title: '주말 러닝 크루 모집',
+      creator: '러너스 하이',
+      image: '/images/banner-3.jpg',
+      percent: 150,
+      amount: 150000,
+      daysLeft: 2,
+      href: '#contact',
+    },
   ],
 } as const;
 
-export const banners = [
-  {
-    id: 'b1',
-    titleLines: ['같이 만드는 가치', '보석 같은 경험으로'],
-    subtitle: 'Strategic Branding Agency · GACHI',
-    image: '/images/banner-1.jpg',
-    cta: {
-      label: '프로젝트 보기',
-      href: '#works',
-    },
-  },
-  {
-    id: 'b2',
-    titleLines: ['다듬어지지 않은 가능성', '클래스에서 시작됩니다'],
-    subtitle: '청년 · 크리에이터 클래스',
-    image: '/images/banner-2.avif',
-    cta: {
-      label: '클래스 탐색',
-      href: '#works',
-    },
-  },
-  {
-    id: 'b3',
-    titleLines: ['아이디어를', '프로덕트로 증명하다'],
-    subtitle: 'GACHI 프로덕트 & 협업',
-    image: '/images/banner-3.jpg',
-    cta: {
-      label: '프로덕트 보기',
-      href: '#works',
-    },
-  },
-];
+export const stats = {
+  title: '크리에이터라면 BEEHIVE를\n선택해야 하는 이유',
+  items: [
+    { label: '누적 참여 크리에이터', value: '320명+' },
+    { label: '평균 목표 달성률', value: '140%' },
+    { label: '프로젝트 성공률', value: '95%' },
+    { label: '파트너 매칭', value: '100%' },
+  ],
+};
 
 export const footer = {
   company: 'GACHI (예시)',
