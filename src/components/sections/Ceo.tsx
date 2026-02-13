@@ -17,7 +17,7 @@ export default function Ceo() {
               {/* Header Section */}
               <div className="pt-0">
                 <h2 className="text-[36px] font-bold leading-tight break-keep">
-                  Beehive는<br />
+                  <span className="text-yellow-400">Beehive</span>는<br />
                   거창한 목표에서<br />
                   시작하지 않았습니다.
                 </h2>
@@ -73,7 +73,7 @@ export default function Ceo() {
                     우리는 특별한 사람을 찾지 않습니다.
                   </p>
                   <p className="text-white font-bold text-lg">
-                    지금 우리와 함께할 사람을 찾습니다.
+                    지금 <span className="text-yellow-400">우리와 함께할 사람</span>을 찾습니다.
                   </p>
                 </div>
 
