@@ -1,29 +1,73 @@
+'use client';
+
 import Container from '@/components/ui/Container';
 import { site } from '@/content/site';
+import { motion } from 'framer-motion';
+import { Zap, Shield, Users, TrendingUp } from '@/components/ui/Icons';
+
+const icons = [Zap, Shield, Users, TrendingUp];
 
 export default function Values() {
   return (
-    <section id="values" className="border-t border-yellow-500/20 bg-black py-24">
+    <section id="values" className="bg-black py-24 sm:py-32 relative overflow-hidden text-white">
       <Container>
-        <div className="flex items-end">
-          <h2 className="text-3xl font-bold text-yellow-400">{site.values.title}</h2>
-
+        {/* Section Header */}
+        <div className="text-center mb-16 sm:mb-24">
+          <h2 className="text-sm font-bold text-yellow-500 uppercase tracking-widest mb-3">Core Values</h2>
+          <h3 className="text-3xl sm:text-4xl font-bold text-white">
+            {site.values.title}
+          </h3>
+          <p className="mt-6 text-lg text-white/60 leading-relaxed max-w-2xl mx-auto">
+            성공을 보장하는 화려한 말보다,
+            <br className="hidden sm:block" />
+            실제로 끝까지 해낼 수 있는 <span className="text-yellow-400">단단한 구조</span>를 만듭니다.
+          </p>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {site.values.items.map((v) => (
-            <div
-              key={v.key}
-              className="group rounded-2xl border-2 border-yellow-400/20 bg-yellow-400/5 p-7 hover:border-yellow-400/50 hover:bg-yellow-400/10 transition-all hover:scale-105"
-            >
-              <div className="text-5xl font-black text-yellow-400">{v.key}</div>
-              <div className="mt-4 text-lg font-bold text-white">{v.title}</div>
-              <p className="mt-3 text-sm text-white/60 leading-relaxed">{v.desc}</p>
-            </div>
-          ))}
-        </div>
+        {/* Timeline Container */}
+        <div className="relative">
 
-        <p className="mt-10 max-w-3xl text-base text-white/50 italic">{site.values.footnote}</p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4 relative z-10">
+            {site.values.items.map((v, idx) => {
+              const Icon = icons[idx] || Zap;
+              return (
+                <motion.div
+                  key={v.key}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.1 }}
+                  className="flex flex-col items-center text-center group cursor-pointer"
+                  whileHover={{ scale: 1.05 }}
+                >
+                  {/* Icon Node */}
+                  <div className="relative mb-6">
+                    <div className="w-24 h-24 rounded-full bg-zinc-900 border-2 border-yellow-500 flex items-center justify-center relative z-10 transition-all duration-300 group-hover:bg-yellow-500 group-hover:text-black shadow-[0_0_15px_rgba(234,179,8,0.2)] group-hover:shadow-[0_0_25px_rgba(234,179,8,0.4)]">
+                      <Icon size={32} className="text-white group-hover:text-black transition-colors" />
+                    </div>
+
+                  </div>
+
+                  {/* Title Box (Colored) */}
+                  <div className="w-full bg-yellow-500 text-black py-5 px-6 rounded-xl relative z-10 mb-4 shadow-lg">
+                    <h4 className="text-xl font-bold">{v.title}</h4>
+
+                    {/* Triangle pointer down */}
+                    <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-yellow-500 rotate-45" />
+                  </div>
+
+                  {/* Description Box (Dark) */}
+                  <div className="w-full bg-zinc-900/80 border border-white/10 p-6 rounded-xl backdrop-blur-sm min-h-[140px] flex flex-col items-center justify-center text-center transition-colors hover:bg-zinc-800/80">
+                    <p className="text-sm text-white/90 leading-relaxed font-bold break-keep">
+                      {v.desc}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
       </Container>
     </section>
   );

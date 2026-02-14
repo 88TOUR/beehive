@@ -9,18 +9,17 @@ export default function Stats() {
     const sectionRef = useRef<HTMLElement>(null);
     const { scrollYProgress } = useScroll({
         target: sectionRef,
-        offset: ["start end", "end start"]
+        offset: ["start 80%", "end start"]
     });
 
     const yGraph = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
 
-    // Scroll-linked graph animations
-    // Scroll-linked graph animations - Faster timing
-    const drawProgress = useTransform(scrollYProgress, [0, 0.5], [0, 1]);
-    const opacityProgress = useTransform(scrollYProgress, [0.2, 0.5], [0, 1]);
-    const pointProgress = useTransform(scrollYProgress, [0.3, 0.6], [0, 1]);
-    const arrowProgress = useTransform(scrollYProgress, [0.4, 0.6], [0, 1]);
-    const arrowOpacity = useTransform(scrollYProgress, [0.4, 0.5], [0, 1]);
+    // Scroll-linked graph animations - Faster timing (0.4)
+    const drawProgress = useTransform(scrollYProgress, [0, 0.4], [0, 1]); // Completes at 40% scroll
+    const opacityProgress = useTransform(scrollYProgress, [0.1, 0.4], [0, 1]);
+    const pointProgress = useTransform(scrollYProgress, [0.2, 0.5], [0, 1]);
+    const arrowProgress = useTransform(scrollYProgress, [0.3, 0.5], [0, 1]);
+    const arrowOpacity = useTransform(scrollYProgress, [0.3, 0.4], [0, 1]);
 
     return (
         <section ref={sectionRef} className="bg-black py-24 relative overflow-hidden">

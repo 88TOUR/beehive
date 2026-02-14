@@ -55,6 +55,7 @@ export const site = {
 
   services: {
     title: '하는 일',
+    description: 'BEEHIVE는 아이디어가 멈추지 않도록,\n실행에 필요한 모든 과정을 함께합니다.',
     items: [
       {
         title: '펀딩 구조 설계',
@@ -146,6 +147,30 @@ export const site = {
     note: '프로젝트 및 협업 문의는 메일로 연락 주세요.',
   },
 };
+
+export const banners = [
+  {
+    id: 'b1',
+    subtitle: 'BEEHIVE x Creator',
+    titleLines: ['상상하는 모든 것', '실현되는 공간'],
+    image: '/images/banner-1.jpg',
+    cta: { label: '프로젝트 시작하기', href: '#contact' }
+  },
+  {
+    id: 'b2',
+    subtitle: 'New Connection',
+    titleLines: ['새로운 연결', '무한한 가능성'],
+    image: '/images/banner-2.avif',
+    cta: { label: '커뮤니티 참여', href: '#contact' }
+  },
+  {
+    id: 'b3',
+    subtitle: 'Growth Together',
+    titleLines: ['함께 성장하는', '크리에이터 생태계'],
+    image: '/images/banner-3.jpg',
+    cta: { label: '더 알아보기', href: '#about' }
+  }
+];
 
 /* ===============================
    Explore (가치 탐색) - 펀딩형
@@ -298,12 +323,12 @@ export const exploreFunding = {
 } as const;
 
 export const stats = {
-  title: '크리에이터라면 BEEHIVE를\n선택해야 하는 이유',
+  title: 'Beehive를 선택한 이유',
   items: [
-    { label: '누적 참여 크리에이터', value: '320명+' },
-    { label: '평균 목표 달성률', value: '140%' },
-    { label: '프로젝트 성공률', value: '95%' },
-    { label: '파트너 매칭', value: '100%' },
+    { label: '누적 참여 파트너', value: '420+' },
+    { label: '평균 목표 달성률', value: '138%' },
+    { label: '프로젝트 성공률', value: '83%' },
+    { label: '파트너 매칭', value: '98.8%' },
   ],
 };
 
