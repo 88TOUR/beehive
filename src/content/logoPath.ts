@@ -1,1 +1,1 @@
-export const logoPath = `
+export const logoPath = '/vercel.svg';

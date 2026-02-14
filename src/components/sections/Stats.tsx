@@ -32,12 +32,12 @@ export default function Stats() {
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="text-4xl md:text-5xl font-bold text-white whitespace-pre-line leading-tight mb-12"
+                            className="text-3xl sm:text-4xl md:text-5xl font-bold text-white whitespace-pre-line leading-tight mb-8 sm:mb-12"
                         >
                             {stats.title}
                         </motion.h2>
 
-                        <div className="grid grid-cols-2 gap-x-8 gap-y-12">
+                        <div className="grid grid-cols-2 gap-x-4 sm:gap-x-8 gap-y-8 sm:gap-y-12">
                             {stats.items.map((item, idx) => (
                                 <motion.div
                                     key={idx}
@@ -46,10 +46,10 @@ export default function Stats() {
                                     viewport={{ once: true }}
                                     transition={{ delay: idx * 0.1 }}
                                 >
-                                    <div className="text-sm font-medium text-white/50 mb-2">
+                                    <div className="text-[10px] sm:text-sm font-medium text-white/50 mb-1 sm:mb-2">
                                         {item.label}
                                     </div>
-                                    <div className="text-3xl md:text-4xl font-bold text-white">
+                                    <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
                                         {item.value}
                                     </div>
                                 </motion.div>

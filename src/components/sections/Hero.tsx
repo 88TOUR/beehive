@@ -43,8 +43,8 @@ export default function Hero() {
             </div>
 
             {/* Large BeeHive Logo/Wordmark */}
-            <div className="mt-8 mb-4 w-full max-w-4xl mx-auto flex items-center justify-center">
-              <div className="w-full h-40 sm:h-56 lg:h-64 relative">
+            <div className="mt-4 sm:mt-8 mb-4 w-full max-w-4xl mx-auto flex items-center justify-center px-4">
+              <div className="w-full h-32 sm:h-56 lg:h-64 relative">
                 <BeeHiveLogo className="w-full h-full" />
               </div>
             </div>
@@ -54,27 +54,27 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.8 }}
-              className="mt-8"
+              className="mt-6 sm:mt-8 px-4"
             >
-              <h1 className="text-[24px] font-light italic text-white mb-6 tracking-wide leading-relaxed font-serif">
+              <h1 className="text-[18px] sm:text-[24px] font-light italic text-white mb-4 sm:mb-6 tracking-wide leading-relaxed font-serif">
                 {site.hero.headline}
               </h1>
 
-              <p className="mb-12 max-w-3xl mx-auto text-[15px] text-white/70 font-light leading-relaxed">
+              <p className="mb-8 sm:mb-12 max-w-2xl mx-auto text-[13px] sm:text-[15px] text-white/70 font-light leading-relaxed">
                 {site.hero.subheadline}
               </p>
 
               {/* CTAs */}
-              <div className="flex flex-col gap-4 sm:flex-row sm:gap-6 justify-center items-center pointer-events-auto">
+              <div className="flex flex-col gap-3 sm:flex-row sm:gap-6 justify-center items-center pointer-events-auto">
                 <a
                   href={site.hero.ctaPrimary.href}
-                  className="group inline-flex items-center justify-center gap-2 rounded-full bg-yellow-400 px-8 py-4 text-base font-bold text-black shadow-lg shadow-yellow-400/20 transition-all hover:scale-105 hover:bg-yellow-300 hover:shadow-xl hover:shadow-yellow-400/30"
+                  className="w-full sm:w-auto group inline-flex items-center justify-center gap-2 rounded-full bg-yellow-400 px-8 py-4 text-sm sm:text-base font-bold text-black shadow-lg shadow-yellow-400/20 transition-all hover:scale-105 hover:bg-yellow-300 hover:shadow-xl hover:shadow-yellow-400/30 active:scale-95"
                 >
                   {site.hero.ctaPrimary.label}
                 </a>
                 <a
                   href={site.hero.ctaSecondary.href}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-transparent px-8 py-4 text-base font-bold text-yellow-400 transition-all hover:border-yellow-400 hover:bg-yellow-400/10"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 py-4 px-8 text-sm sm:text-base font-bold text-yellow-400 backdrop-blur-sm transition-all hover:border-yellow-400 hover:bg-yellow-400/10 active:scale-95"
                 >
                   {site.hero.ctaSecondary.label}
                 </a>

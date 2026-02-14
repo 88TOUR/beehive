@@ -265,6 +265,30 @@ export const stats = {
   ],
 };
 
+export const banners = [
+  {
+    id: 'banner-1',
+    titleLines: ['Ideas into Reality', 'Start Your Journey'],
+    subtitle: 'Turn your passion into a project',
+    cta: { label: 'Start Funding', href: '/start' },
+    image: '/images/banner-1.jpg',
+  },
+  {
+    id: 'banner-2',
+    titleLines: ['Connect with', 'Like-minded Creators'],
+    subtitle: 'Join a community of innovators',
+    cta: { label: 'Join Community', href: '/community' },
+    image: '/images/banner-2.avif',
+  },
+  {
+    id: 'banner-3',
+    titleLines: ['Discover Unique', 'Experiences'],
+    subtitle: 'Support projects that matter',
+    cta: { label: 'Explore Projects', href: '/explore' },
+    image: '/images/banner-3.jpg',
+  },
+];
+
 export const footer = {
   company: 'GACHI (예시)',
   address: '서울시 ○○구 ○○로 ○○ (예시 주소)',

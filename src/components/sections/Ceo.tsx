@@ -13,30 +13,29 @@ export default function Ceo() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-start">
             {/* Left Column - Header & Name */}
-            <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-16">
+            <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-12 lg:space-y-16">
               {/* Header Section */}
               <div className="pt-0">
-                <h2 className="text-[36px] font-bold leading-tight break-keep">
+                <h2 className="text-[28px] sm:text-[36px] font-bold leading-tight break-keep">
                   <span className="text-yellow-400">Beehive</span>는<br />
                   거창한 목표에서<br />
                   시작하지 않았습니다.
                 </h2>
-                <p className="mt-4 text-[14px] text-gray-400 font-light max-w-lg leading-relaxed break-keep">
+                <p className="mt-4 text-[13px] sm:text-[14px] text-gray-400 font-light max-w-lg leading-relaxed break-keep">
                   기회가 없어서 멈춰본 사람들이 만든 플랫폼입니다.
                 </p>
               </div>
 
               {/* Name Section */}
-              <div className="relative">
-                <span className="block text-[10px] font-medium tracking-[0.2em] text-gray-500 mb-4 uppercase">
+              <div className="relative pt-8 lg:pt-0">
+                <span className="block text-[10px] font-medium tracking-[0.2em] text-gray-500 mb-2 sm:mb-4 uppercase">
                   Representative (CEO)
                 </span>
-                <h3 className="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9] mb-3 text-white">
+                <h3 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9] mb-3 text-white">
                   LEE<br />
                   KYEONG<br />
                   HOON .
                 </h3>
-
               </div>
             </div>
 
