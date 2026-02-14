@@ -5,16 +5,38 @@ import Link from 'next/link';
 import Container from '@/components/ui/Container';
 import { site } from '@/content/site';
 import { smoothScroll } from '@/utils/scroll';
+import { usePathname, useRouter } from 'next/navigation';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleContactClick = () => {
+    if (pathname === '/') {
+      smoothScroll('contact', true);
+    } else {
+      router.push('/#contact');
+    }
+  };
+
+  const handleLogoClick = (e: React.MouseEvent) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-yellow-500/20 bg-black/95 backdrop-blur-lg">
       <Container>
         <div className="flex h-16 md:h-20 items-center justify-between gap-4">
           <div className="flex items-center">
-            <Link href="/" className="flex items-baseline gap-3 font-bold group">
+            <Link
+              href="/"
+              onClick={handleLogoClick}
+              className="flex items-baseline gap-3 font-bold group"
+            >
               <span className="text-xl md:text-2xl text-yellow-400 group-hover:scale-105 transition-transform">{site.name}</span>
               <span className="hidden sm:inline text-[10px] text-yellow-500/70 uppercase tracking-wider">{site.type}</span>
             </Link>
@@ -35,7 +57,7 @@ export default function Header() {
             </nav>
 
             <button
-              onClick={() => smoothScroll('contact', true)}
+              onClick={handleContactClick}
               className="inline-flex rounded-full bg-yellow-400 px-5 md:px-6 py-2 md:py-2.5 text-xs md:text-sm font-bold text-black hover:bg-yellow-300 transition-all hover:scale-105 shadow-lg shadow-yellow-500/20 active:scale-95"
             >
               Contact Us
@@ -78,7 +100,7 @@ export default function Header() {
                 <button
                   onClick={() => {
                     setIsOpen(false);
-                    smoothScroll('contact', true);
+                    handleContactClick();
                   }}
                   className="flex w-full items-center justify-center rounded-xl bg-yellow-400 py-3.5 text-sm font-bold text-black"
                 >

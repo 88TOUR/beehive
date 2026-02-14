@@ -17,7 +17,7 @@ export default function Ceo() {
               {/* Header Section */}
               <div className="pt-0">
                 <h2 className="text-[28px] sm:text-[36px] font-bold leading-tight break-keep">
-                  <span className="text-yellow-400">Beehive</span>는<br />
+                  <span className="text-yellow-400">BEEHIVE</span>는<br />
                   거창한 목표에서<br />
                   시작하지 않았습니다.
                 </h2>

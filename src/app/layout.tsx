@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Pacifico } from "next/font/google";
+import { Geist, Geist_Mono, Pacifico, Outfit, Space_Grotesk } from "next/font/google";
 import Footer from '@/components/layout/Footer';
 import "./globals.css";
 
@@ -16,6 +16,16 @@ const geistMono = Geist_Mono({
 const pacifico = Pacifico({
   weight: "400",
   variable: "--font-pacifico",
+  subsets: ["latin"],
+});
+
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
 });
 
@@ -36,7 +46,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${pacifico.variable} ${outfit.variable} ${spaceGrotesk.variable} antialiased font-pretendard`}
       >
         {children}
         <Footer />

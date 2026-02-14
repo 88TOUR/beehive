@@ -6,8 +6,8 @@ export const site = {
   hero: {
     badge: 'Crowdfunding Platform',
     headline: 'Burning Ideas, Earning Values, Enabling Growth.',
-    subheadline: '아이디어를 불태우고, 가치를 만들어내며, 성장을 가능하게 합니다',
-    ctaPrimary: { label: 'View Projects ->', href: '#works' },
+    subheadline: '아이디어에 열정을, 가치에 증명을, 함께 성장을 만들어갑니다',
+    ctaPrimary: { label: 'View Projects', href: '#works' },
     ctaSecondary: { label: 'Contact Us', href: '#contact' },
     imageAlt: 'Jewel',
   },
@@ -17,7 +17,7 @@ export const site = {
 
   nav: [
     { label: 'About', href: '/about' },
-    { label: 'CEO 인사말', href: '/ceo' },
+    { label: 'CEO Greetings', href: '/ceo' },
     { label: 'History', href: '/history' },
   ],
 
@@ -42,7 +42,7 @@ export const site = {
   },
 
   values: {
-    title: 'BEEHIVE 가치',
+    title: 'BEEHIVE Values',
     items: [
       { key: '1', title: '실행 가능성', desc: '멋진 말보다, 실제로 할 수 있는 구조가 중요하다고 봅니다. 그래서 BEEHIVE는 항상 “이게 지금 가능한가?”를 먼저 고민합니다.' },
       { key: '2', title: '실패 확률을 낮추는 설계', desc: '성공을 보장하진 않지만, 아무 준비 없이 던져지는 일은 없게 합니다.' },
@@ -54,11 +54,11 @@ export const site = {
   },
 
   services: {
-    title: '하는 일',
-    description: 'BEEHIVE는 아이디어가 멈추지 않도록,\n실행에 필요한 모든 과정을 함께합니다.',
+    title: 'Services',
+    headline: 'BEEHIVE는 아이디어가 멈추지 않도록,\n실행에 필요한 모든 과정을 함께합니다.',
     items: [
       {
-        title: '펀딩 구조 설계',
+        title: 'Funding Roadmap',
         bullets: [
           '막막한 펀딩 시작을 돕는 가이드',
           '실현 가능한 목표 설정 지원',
@@ -66,7 +66,7 @@ export const site = {
         ],
       },
       {
-        title: '콘텐츠 기준 제시',
+        title: 'Content Strategy',
         bullets: [
           '설득력 있는 상세페이지 구성',
           '매력적인 스토리텔링 전략',
@@ -74,7 +74,7 @@ export const site = {
         ],
       },
       {
-        title: '커뮤니티 운영',
+        title: 'Community Network',
         bullets: [
           '같은 단계의 메이커들과 함께 성장',
           '운영 노하우 공유 및 네트워킹',
@@ -134,7 +134,7 @@ export const site = {
   },
 
   greeting: {
-    title: '대표 인사말',
+    title: 'CEO Greetings',
     paragraphs: [
       'GACHI는 완성된 답보다 가능성에 먼저 주목해왔습니다.',
       '사람과 아이디어가 성장할 수 있는 판을 설계하는 회사입니다.',
@@ -143,7 +143,7 @@ export const site = {
 
   contact: {
     title: 'Contact',
-    email: 'hello@beehive.co',
+    email: 'b2hiveee@gmail.com',
     note: '프로젝트 및 협업 문의는 메일로 연락 주세요.',
   },
 };
@@ -333,7 +333,7 @@ export const exploreFunding = {
 } as const;
 
 export const stats = {
-  title: 'Beehive를 선택한 이유',
+  title: 'BEEHIVE를 선택한 이유',
   items: [
     { label: '누적 참여 파트너', value: '420+' },
     { label: '평균 목표 달성률', value: '138%' },
@@ -345,14 +345,14 @@ export const stats = {
 
 
 export const footer = {
-  company: 'GACHI (예시)',
-  address: '서울시 ○○구 ○○로 ○○ (예시 주소)',
-  ceo: '홍길동',
+  company: 'BEEHIVE',
+  address: '서울시 구로구 ○○로 ○○',
+  ceo: '이경훈',
   phone: '02-0000-0000',
   bizNo: '000-00-00000',
   mailOrderNo: '제0000-서울○○-0000호',
-  email: 'contact@gachi.co',
+  email: 'b2hiveee@gmail.com',
   disclaimer:
-    '본 사이트의 콘텐츠는 예시이며, 실제 서비스 및 투자·펀딩과는 무관합니다. 제공되는 정보는 참고용이며, 그에 따른 책임은 지지 않습니다.',
-  copyright: '© 2026 GACHI. All rights reserved.',
+    'BEEHIVE 사이트의 리워드 정보, 메이커 정보, 스토리 정보, 콘텐츠, UI 등에 대한 무단복제, 전송, 배포, 크롤링, 스크래핑 등의 행위는 저작권법, 콘텐츠산업 진흥법 등 관련 법령에 의하여 엄격히 금지됩니다.',
+  copyright: '© 2026 BEEHIVE. All rights reserved.',
 };

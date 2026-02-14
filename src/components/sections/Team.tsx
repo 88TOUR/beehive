@@ -9,7 +9,7 @@ export default function Team() {
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <div className="rounded-2xl border-2 border-yellow-400/20 bg-yellow-400/5 p-8">
-            <div className="text-xl font-bold text-yellow-400">조직도</div>
+            <div className="text-xl font-bold text-yellow-400">Organization Chart</div>
             <ul className="mt-6 space-y-3 text-sm text-white/70">
               {site.team.org.map((m) => (
                 <li key={m.role} className="flex items-center justify-between gap-4">

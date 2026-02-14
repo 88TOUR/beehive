@@ -11,15 +11,15 @@ export default function Footer() {
           <p>{footer.address}</p>
 
           <p>
-            대표자: {footer.ceo} · 전화: {footer.phone}
+            CEO: {footer.ceo} · Phone: {footer.phone}
           </p>
 
           <p>
-            사업자등록번호: {footer.bizNo} · 통신판매업신고번호: {footer.mailOrderNo}
+            Business License: {footer.bizNo} · Mail Order License: {footer.mailOrderNo}
           </p>
 
           <p>
-            이메일:{' '}
+            Email:{' '}
             <a href={`mailto:${footer.email}`} className="underline underline-offset-4">
               {footer.email}
             </a>

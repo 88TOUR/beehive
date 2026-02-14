@@ -3,104 +3,153 @@
 import Container from '@/components/ui/Container';
 import { site } from '@/content/site';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Target, Search, Users } from '@/components/ui/Icons';
 import { useRef } from 'react';
 
-const icons = [Target, Search, Users];
+// Single Hexagon Wireframe
+const Hexagon = ({ size, color = "#eab308", opacity = 0.8 }: { size: number, color?: string, opacity?: number }) => {
+  const points = [];
+  for (let i = 0; i < 6; i++) {
+    const angle = (i * 60) * (Math.PI / 180);
+    points.push({
+      x: Math.cos(angle) * size,
+      y: Math.sin(angle) * size
+    });
+  }
+  const pathData = `M ${points[0].x} ${points[0].y} ` + points.slice(1).map(p => `L ${p.x} ${p.y}`).join(' ') + ' Z';
+
+  return (
+    <motion.path
+      d={pathData}
+      fill="none"
+      stroke={color}
+      strokeWidth="1.2"
+      strokeOpacity={opacity}
+    />
+  );
+};
 
 export default function Services() {
   const containerRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end end"]
+    offset: ["start end", "end start"]
   });
 
-  return (
-    <section ref={containerRef} id="services" className="bg-black relative">
-      <Container className="py-24 sm:py-32">
-        <div className="flex flex-col lg:flex-row gap-12 lg:gap-24">
+  // Independent parallax speeds for scattered elements
+  const yFast = useTransform(scrollYProgress, [0, 1], [-100, 100]);
+  const ySlow = useTransform(scrollYProgress, [0, 1], [60, -60]);
+  const yMid = useTransform(scrollYProgress, [0, 1], [-40, 40]);
+  const opacityIn = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
 
-          {/* Left Column: Sticky Title */}
-          <div className="lg:w-1/3">
-            <div className="sticky top-32 space-y-8">
+  return (
+    <section ref={containerRef} id="services" className="bg-black py-24 sm:py-32 md:py-48 relative overflow-hidden">
+      <Container>
+        <div className="flex flex-col lg:flex-row-reverse items-center gap-16 lg:gap-24">
+
+          {/* Right Column: Rich Scattered Hexagons (Denser Field) */}
+          <div className="w-full lg:w-1/2 relative h-[500px] md:h-[700px] flex items-center justify-center">
+            <motion.div
+              style={{ opacity: opacityIn }}
+              className="relative w-full h-full perspective-[1000px]"
+            >
+              <svg viewBox="-280 -380 560 760" className="w-[120%] h-[120%] overflow-visible">
+
+                {/* Denser scattered field of hexagons */}
+
+                {/* Group 1: Fast Moving (Foreground-ish) */}
+                <motion.g style={{ y: yFast }}>
+                  <g transform="translate(-180, -250)"><Hexagon size={40} opacity={0.6} /></g>
+                  <g transform="translate(-60, 120)"><Hexagon size={55} opacity={0.4} /></g>
+                  <g transform="translate(180, 280)"><Hexagon size={45} opacity={0.5} /></g>
+                  <g transform="translate(40, -320)"><Hexagon size={30} opacity={0.2} /></g>
+                </motion.g>
+
+                {/* Group 2: Slow Moving (Background-ish) */}
+                <motion.g style={{ y: ySlow }}>
+                  <g transform="translate(160, -80)">
+                    <Hexagon size={95} opacity={0.9} />
+                    <Hexagon size={45} opacity={0.2} />
+                  </g>
+                  <g transform="translate(-200, 180)"><Hexagon size={40} opacity={0.3} /></g>
+                  <g transform="translate(80, 320)"><Hexagon size={35} opacity={0.15} /></g>
+                  <g transform="translate(-120, -310)"><Hexagon size={30} opacity={0.2} /></g>
+                </motion.g>
+
+                {/* Group 3: Mid Moving (Middle Ground) */}
+                <motion.g style={{ y: yMid }}>
+                  <g transform="translate(180, 150)"><Hexagon size={65} opacity={0.7} /></g>
+                  <g transform="translate(-100, -100)"><Hexagon size={50} opacity={0.5} /></g>
+                  <g transform="translate(20, 220)"><Hexagon size={45} opacity={0.4} /></g>
+                  <g transform="translate(-220, -50)"><Hexagon size={35} opacity={0.3} /></g>
+                  <g transform="translate(200, -260)"><Hexagon size={30} opacity={0.25} /></g>
+                </motion.g>
+
+                {/* Linking subtle tech-lines (Connecting the dots - Denser) */}
+                <motion.path
+                  d="M -180 -250 L 160 -80 M 160 -80 L 180 150 M -100 -100 L -60 120 M -60 120 L -200 180 M 180 150 L 80 320 M -120 -310 L 40 -320"
+                  stroke="#eab308"
+                  strokeWidth="0.5"
+                  strokeOpacity="0.15"
+                  strokeDasharray="4 4"
+                />
+              </svg>
+
+              {/* Radial ambient light (Yellow) */}
+              <div className="absolute inset-0 bg-radial-gradient from-yellow-500/10 to-transparent blur-[130px] pointer-events-none" />
+            </motion.div>
+          </div>
+
+          {/* Left Column: Content */}
+          <div className="w-full lg:w-1/2 space-y-12 lg:py-12">
+
+            {/* Header Area */}
+            <div className="space-y-6">
               <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: -10 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="flex items-center gap-3"
+                className="text-[10px] sm:text-xs font-black text-yellow-500 tracking-[0.2em] uppercase"
               >
-                <div className="h-px w-8 bg-yellow-500" />
-                <span className="text-yellow-500 font-bold tracking-wider text-sm uppercase">Services</span>
+                SERVICES
               </motion.div>
 
               <motion.h2
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-                className="text-4xl md:text-5xl font-black text-white leading-tight"
+                transition={{ duration: 0.6 }}
+                className="text-2xl sm:text-3xl font-bold text-white leading-snug whitespace-pre-line"
               >
-                {site.services.title}
-                <span className="text-yellow-500">.</span>
+                {site.services.headline}
               </motion.h2>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className="text-lg text-white/50 leading-relaxed whitespace-pre-line"
-              >
-                {site.services.description}
-              </motion.p>
-
-
             </div>
-          </div>
 
-          {/* Right Column: Scrollable Cards */}
-          <div className="lg:w-2/3 space-y-8">
-            {site.services.items.map((item, idx) => {
-              const Icon = icons[idx] || Target;
-              return (
+            {/* Services List */}
+            <div className="space-y-10 md:space-y-14">
+              {site.services.items.map((item, idx) => (
                 <motion.div
                   key={item.title}
-                  initial={{ opacity: 0, y: 40 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, x: -25 }}
+                  whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, margin: "-10%" }}
-                  transition={{ duration: 0.5, delay: idx * 0.1 }}
-                  whileHover={{ y: -5 }}
-                  className="group relative p-8 md:p-10 rounded-3xl bg-zinc-900/50 border border-white/10 hover:border-yellow-500/30 transition-all duration-300 overflow-hidden"
+                  transition={{ duration: 0.6, delay: idx * 0.15 }}
+                  className="space-y-3 group"
                 >
-                  <div className="absolute top-0 right-0 w-64 h-64 bg-yellow-500/5 rounded-full blur-[80px] translate-x-1/2 -translate-y-1/2 group-hover:bg-yellow-500/10 transition-colors" />
-
-                  <div className="relative z-10 flex flex-col md:flex-row gap-8">
-                    {/* Icon Box */}
-                    <div className="shrink-0">
-                      <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-white/50 group-hover:text-yellow-500 group-hover:bg-yellow-500/10 group-hover:border-yellow-500/20 transition-all duration-300">
-                        <Icon size={32} strokeWidth={1.5} />
-                      </div>
-                    </div>
-
-                    {/* Content */}
-                    <div className="flex-1 space-y-4">
-                      <h3 className="text-2xl font-bold text-white group-hover:text-yellow-400 transition-colors">
-                        {item.title}
-                      </h3>
-
-                      <ul className="space-y-3">
-                        {item.bullets.map((bullet, i) => (
-                          <li key={i} className="flex items-start gap-3 text-white/60 group-hover:text-white/80 transition-colors">
-                            <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-yellow-500/50 group-hover:bg-yellow-500 transition-colors" />
-                            <span className="leading-relaxed">{bullet}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+                  <h3
+                    className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-yellow-500 transition-all duration-500"
+                  >
+                    {item.title}
+                  </h3>
+                  <div className="space-y-2">
+                    {item.bullets?.map((bullet, i) => (
+                      <p key={i} className="text-sm sm:text-base text-white/60 leading-relaxed max-w-lg transition-colors duration-300 group-hover:text-white/90">
+                        • {bullet}
+                      </p>
+                    ))}
                   </div>
                 </motion.div>
-              );
-            })}
+              ))}
+            </div>
           </div>
 
         </div>

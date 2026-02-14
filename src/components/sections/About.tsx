@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Container from '@/components/ui/Container';
 import { site } from '@/content/site';
 import HoneyDrip from '@/components/ui/HoneyDrip';
+import VisionBackground from '@/components/ui/VisionBackground';
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 30 },
@@ -24,7 +25,7 @@ const stagger: Variants = {
 
 export default function About() {
   return (
-    <section id="about" className="relative bg-black py-24 sm:py-32 overflow-hidden">
+    <section id="about" className="relative bg-black pt-24 sm:pt-32 overflow-hidden">
       {/* Honey Drip Decoration */}
       <HoneyDrip className="absolute top-0 right-0 w-[500px] sm:w-[600px] md:w-[800px] z-20 opacity-90" />
 
@@ -164,13 +165,20 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* 3. Brand Vision */}
+        </div>
+      </Container>
+
+      {/* 3. Brand Vision - Full Width with Premium Background */}
+      <div className="relative mt-24 sm:mt-40 py-24 sm:py-32 overflow-hidden">
+        <VisionBackground />
+
+        <Container className="relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-10%" }}
             variants={stagger}
-            className="grid gap-8 lg:grid-cols-2 lg:gap-20 items-start border-t border-white/10 pt-24 sm:pt-32"
+            className="grid gap-8 lg:grid-cols-2 lg:gap-20 items-start"
           >
             <motion.div variants={fadeInUp}>
               <span className="text-yellow-400 font-bold uppercase tracking-widest text-xs mb-4 block">
@@ -203,9 +211,8 @@ export default function About() {
               </div>
             </motion.div>
           </motion.div>
-
-        </div>
-      </Container>
+        </Container>
+      </div>
     </section>
   );
 }
