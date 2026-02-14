@@ -1,23 +1,36 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useScroll, useTransform, motion } from 'framer-motion';
 import Container from '@/components/ui/Container';
 import { site } from '@/content/site';
+import { smoothScroll } from '@/utils/scroll';
 
 import BeeHiveLogo from '@/components/ui/BeeHiveLogo';
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isFrozen, setIsFrozen] = useState(false);
+
+  useEffect(() => {
+    const disable = () => setIsFrozen(true);
+    const enable = () => setIsFrozen(false);
+    window.addEventListener('PARALLAX_DISABLE', disable);
+    window.addEventListener('PARALLAX_ENABLE', enable);
+    return () => {
+      window.removeEventListener('PARALLAX_DISABLE', disable);
+      window.removeEventListener('PARALLAX_ENABLE', enable);
+    };
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"]
   });
 
-  // Parallax effects
-  const yBg = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-  const yLogo = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+  // Parallax effects - bypassed when frozen
+  const yBg = useTransform(scrollYProgress, [0, 1], isFrozen ? ["0%", "0%"] : ["0%", "50%"]);
+  const yLogo = useTransform(scrollYProgress, [0, 1], isFrozen ? ["0%", "0%"] : ["0%", "20%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
   const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.9]);
 
@@ -30,17 +43,12 @@ export default function Hero() {
           <div className="absolute bottom-20 right-10 h-96 w-96 rounded-full bg-yellow-400/5 blur-3xl" />
         </motion.div>
 
-        <Container className="relative z-10 py-20">
+        <Container className="relative z-10 py-0">
           <motion.div
             style={{ opacity, scale, y: yLogo }}
             className="flex flex-col items-center text-center origin-center"
           >
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border-2 border-yellow-400/30 bg-yellow-400/5 px-6 py-2 backdrop-blur-sm">
-              <span className="text-sm font-bold uppercase tracking-wider text-yellow-400">
-                {site.hero.badge}
-              </span>
-            </div>
+
 
             {/* Large BeeHive Logo/Wordmark */}
             <div className="mt-4 sm:mt-8 mb-4 w-full max-w-4xl mx-auto flex items-center justify-center px-4">
@@ -64,20 +72,19 @@ export default function Hero() {
                 {site.hero.subheadline}
               </p>
 
-              {/* CTAs */}
               <div className="flex flex-col gap-3 sm:flex-row sm:gap-6 justify-center items-center pointer-events-auto">
-                <a
-                  href={site.hero.ctaPrimary.href}
-                  className="w-full sm:w-auto group inline-flex items-center justify-center gap-2 rounded-full bg-yellow-400 px-8 py-4 text-sm sm:text-base font-bold text-black shadow-lg shadow-yellow-400/20 transition-all hover:scale-105 hover:bg-yellow-300 hover:shadow-xl hover:shadow-yellow-400/30 active:scale-95"
+                <button
+                  onClick={() => smoothScroll('works')}
+                  className="w-full sm:w-auto group inline-flex items-center justify-center gap-2 rounded-full bg-yellow-400 px-8 py-4 text-sm sm:text-base font-bold text-black shadow-lg shadow-yellow-400/20 transition-all hover:scale-105 hover:bg-yellow-300 hover:shadow-xl hover:shadow-yellow-400/30 active:scale-95 cursor-pointer"
                 >
                   {site.hero.ctaPrimary.label}
-                </a>
-                <a
-                  href={site.hero.ctaSecondary.href}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 py-4 px-8 text-sm sm:text-base font-bold text-yellow-400 backdrop-blur-sm transition-all hover:border-yellow-400 hover:bg-yellow-400/10 active:scale-95"
+                </button>
+                <button
+                  onClick={() => smoothScroll('contact', true)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 py-4 px-8 text-sm sm:text-base font-bold text-yellow-400 backdrop-blur-sm transition-all hover:border-yellow-400 hover:bg-yellow-400/10 active:scale-95 cursor-pointer"
                 >
                   {site.hero.ctaSecondary.label}
-                </a>
+                </button>
               </div>
             </motion.div>
           </motion.div>

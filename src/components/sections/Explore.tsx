@@ -75,7 +75,7 @@ export default function Explore() {
               <div className="inline-flex items-center gap-2 rounded-full bg-yellow-400/10 px-3 py-1 text-xs text-yellow-400 font-bold mb-4">
                 <span>GACHI 탐색</span>
               </div>
-              <h2 className="text-3xl font-bold text-yellow-400 md:text-5xl">
+              <h2 className="text-3xl font-bold text-white md:text-5xl">
                 같이 만드는 가치,<br className="md:hidden" /> 펀딩으로 확인하세요
               </h2>
 

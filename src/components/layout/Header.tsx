@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Container from '@/components/ui/Container';
 import { site } from '@/content/site';
+import { smoothScroll } from '@/utils/scroll';
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,12 +13,14 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-yellow-500/20 bg-black/95 backdrop-blur-lg">
       <Container>
         <div className="flex h-16 md:h-20 items-center justify-between gap-4">
-          <div className="flex items-center gap-8">
+          <div className="flex items-center">
             <Link href="/" className="flex items-baseline gap-3 font-bold group">
               <span className="text-xl md:text-2xl text-yellow-400 group-hover:scale-105 transition-transform">{site.name}</span>
               <span className="hidden sm:inline text-[10px] text-yellow-500/70 uppercase tracking-wider">{site.type}</span>
             </Link>
+          </div>
 
+          <div className="flex items-center gap-6 md:gap-8">
             <nav className="hidden items-center gap-6 text-sm text-white/80 md:flex">
               {site.nav.map((item) => (
                 <Link
@@ -30,21 +33,13 @@ export default function Header() {
                 </Link>
               ))}
             </nav>
-          </div>
 
-          <div className="flex items-center gap-3">
-            {/* Search - Hidden on small mobile */}
-            <div className="hidden items-center gap-2 rounded-full border border-yellow-500/30 bg-yellow-500/5 px-4 py-2 md:flex hover:border-yellow-500/50 transition-colors cursor-pointer group">
-              <span className="text-yellow-400 group-hover:scale-110 transition-transform">⌘</span>
-              <span className="text-sm text-white/40">Search...</span>
-            </div>
-
-            <a
-              href="#contact"
-              className="hidden xs:inline-flex rounded-full bg-yellow-400 px-5 md:px-6 py-2 md:py-2.5 text-xs md:text-sm font-bold text-black hover:bg-yellow-300 transition-all hover:scale-105 shadow-lg shadow-yellow-500/20 active:scale-95"
+            <button
+              onClick={() => smoothScroll('contact', true)}
+              className="inline-flex rounded-full bg-yellow-400 px-5 md:px-6 py-2 md:py-2.5 text-xs md:text-sm font-bold text-black hover:bg-yellow-300 transition-all hover:scale-105 shadow-lg shadow-yellow-500/20 active:scale-95"
             >
               Contact Us
-            </a>
+            </button>
 
             {/* Mobile Menu Button */}
             <button
@@ -80,20 +75,15 @@ export default function Header() {
                 </Link>
               ))}
               <div className="mt-2 px-4 pt-4 border-t border-yellow-500/10 flex flex-col gap-3">
-                <div className="flex items-center gap-3 rounded-xl border border-yellow-500/20 bg-yellow-500/5 px-4 py-3">
-                  <span className="text-yellow-400 text-lg">⌘</span>
-                  <input
-                    className="flex-1 bg-transparent text-sm text-white outline-none placeholder:text-white/40"
-                    placeholder="Search..."
-                  />
-                </div>
-                <a
-                  href="#contact"
-                  onClick={() => setIsOpen(false)}
+                <button
+                  onClick={() => {
+                    setIsOpen(false);
+                    smoothScroll('contact', true);
+                  }}
                   className="flex w-full items-center justify-center rounded-xl bg-yellow-400 py-3.5 text-sm font-bold text-black"
                 >
                   Contact Us
-                </a>
+                </button>
               </div>
             </nav>
           </div>

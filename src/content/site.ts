@@ -4,7 +4,7 @@ export const site = {
   type: 'Crowdfunding Platform',
 
   hero: {
-    badge: 'Experience-based Crowdfunding',
+    badge: 'Crowdfunding Platform',
     headline: 'Burning Ideas, Earning Values, Enabling Growth.',
     subheadline: '아이디어를 불태우고, 가치를 만들어내며, 성장을 가능하게 합니다',
     ctaPrimary: { label: 'View Projects ->', href: '#works' },
@@ -156,13 +156,15 @@ export const explore = {
   tabs: ['전체', '클래스', '프로덕트', '소셜리티'],
 } as const;
 
+// Explore data update for classes
+
 export const exploreFunding = {
   클래스: [
     {
       id: 'class-1',
       title: '열일곱살의 버킷리스트 - 17번',
       creator: '상상유니브',
-      image: '/images/banner-3.jpg',
+      image: '/images/class-1.jpg',
       percent: 131,
       amount: 6594160,
       daysLeft: 66,
@@ -172,7 +174,7 @@ export const exploreFunding = {
       id: 'class-2',
       title: '청년 크리에이터 브랜딩 클래스',
       creator: 'GACHI',
-      image: '/images/banner-3.jpg',
+      image: '/images/class-2.jpg',
       percent: 82,
       amount: 2140000,
       daysLeft: 21,
@@ -182,10 +184,30 @@ export const exploreFunding = {
       id: 'class-3',
       title: '나만의 사이드 프로젝트 시작하기',
       creator: '프로젝트 A',
-      image: '/images/banner-2.avif',
+      image: '/images/class-3.jpg',
       percent: 45,
       amount: 150000,
       daysLeft: 40,
+      href: '#contact',
+    },
+    {
+      id: 'class-4',
+      title: '프랑스어 에센셜 기초 회화 클래스',
+      creator: '에센셜 프렌치',
+      image: '/images/class-french-new.jpg',
+      percent: 156,
+      amount: 4500000,
+      daysLeft: 14,
+      href: '#contact',
+    },
+    {
+      id: 'class-5',
+      title: '웹 개발자를 위한 자바스크립트 마스터',
+      creator: '코드 아카데미',
+      image: '/images/class-js-new.jpg',
+      percent: 92,
+      amount: 2800000,
+      daysLeft: 30,
       href: '#contact',
     },
   ],

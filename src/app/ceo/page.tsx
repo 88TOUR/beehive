@@ -5,7 +5,7 @@ export default function CeoPage() {
     return (
         <main className="min-h-screen bg-black text-white">
             <Header />
-            <div className="pt-10">
+            <div className="pt-0">
                 <Ceo />
             </div>
         </main>
