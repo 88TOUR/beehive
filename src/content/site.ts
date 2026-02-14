@@ -226,6 +226,16 @@ export const exploreFunding = {
       href: '#contact',
     },
     {
+      id: 'class-5',
+      title: '<짜이요> 중국어 클래스',
+      creator: '김서연',
+      image: '/images/class-js-new.jpg',
+      percent: 56,
+      amount: 2800000,
+      daysLeft: 30,
+      href: '#contact',
+    },
+    {
       id: 'class-6',
       title: '머신러닝 클래스 <Intro to ML>',
       creator: 'AI Lab',
