@@ -24,7 +24,7 @@ const stagger: Variants = {
 
 export default function About() {
   return (
-    <section id="about" className="relative bg-black pb-24 sm:pb-32 pt-0 overflow-hidden">
+    <section id="about" className="relative bg-black py-24 sm:py-32 overflow-hidden">
       {/* Honey Drip Decoration */}
       <HoneyDrip className="absolute top-0 right-0 w-[500px] sm:w-[600px] md:w-[800px] z-20 opacity-90" />
 

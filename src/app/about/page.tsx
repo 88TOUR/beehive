@@ -5,7 +5,9 @@ export default function AboutPage() {
     return (
         <main className="min-h-screen bg-black text-white">
             <Header />
-            <About />
+            <div className="pt-10">
+                <About />
+            </div>
         </main>
     );
 }
