@@ -223,7 +223,7 @@ export const exploreFunding = {
     {
       id: 'social-1',
       title: '밥심이',
-      creator: '간장',
+      creator: '밥심 라이프',
       image: '/images/society-1.jpeg',
       percent: 95,
       amount: 450000,
@@ -247,7 +247,7 @@ export const stats = {
 
 export const footer = {
   company: 'BEEHIVE',
-  address: '서울시 구로구 ○○로 ○○',
+  address: '서울 영등포구 국제금융로2길 17 시티플라자 4-7층',
   ceo: '이경훈',
   phone: '02-0000-0000',
   bizNo: '000-00-00000',

@@ -9,13 +9,8 @@ const yeonwoo = localFont({
 export default function Ceo() {
   return (
     <section className="relative bg-gray-50 text-gray-900 py-12 lg:py-24 border-b border-gray-200 overflow-hidden">
-      {/* Photographic Background */}
+      {/* Background (No Image) */}
       <div className="absolute inset-0 z-0 pointer-events-none">
-        <img
-          src="/images/banner-3.jpg"
-          alt="CEO Background"
-          className="w-full h-full object-cover opacity-20 sepia-[.3]"
-        />
         <div className="absolute inset-0 bg-yellow-100/30 backdrop-blur-[3px]" />
         <div className="absolute inset-0 bg-gradient-to-br from-gray-50/95 via-gray-50/60 to-gray-50/90" />
       </div>
@@ -37,16 +32,30 @@ export default function Ceo() {
                 </p>
               </div>
 
-              {/* Name Section */}
-              <div className="relative pt-8 lg:pt-0">
-                <span className="block text-[10px] sm:text-[12px] font-bold tracking-[0.2em] text-gray-400 mb-2 sm:mb-4 uppercase">
-                  Representative (CEO)
-                </span>
-                <h3 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase tracking-tighter leading-[0.9] mb-3 text-black">
-                  LEE<br />
-                  KYEONG<br />
-                  HOON .
-                </h3>
+              {/* Name Section & Portrait (CEO in foreground) */}
+              <div className="relative pt-8 lg:pt-0 mt-auto h-[450px] lg:h-[550px] flex items-end">
+                {/* Back Text with Yellow Highlight */}
+                <div className="relative z-0 w-full mb-8 lg:mb-12 pl-4 sm:pl-8 lg:pl-0">
+                  <span className="block text-[10px] sm:text-[12px] font-bold tracking-[0.2em] text-[#d99824] mb-2 sm:mb-4 uppercase relative z-10 -ml-4 sm:-ml-4 lg:-ml-8">
+                    Representative (CEO)
+                  </span>
+                  <div className="relative inline-block bg-[#FDB813] px-3 pt-6 pb-2 -ml-8 sm:px-5 sm:pt-8 sm:pb-3 sm:-ml-12 lg:-ml-12 xl:-ml-16">
+                    <h3 className="text-5xl sm:text-6xl md:text-[80px] font-black uppercase tracking-tighter leading-[0.9] text-[#2d1a04]">
+                      LEE<br />
+                      KYEONG<br />
+                      HOON .
+                    </h3>
+                  </div>
+                </div>
+
+                {/* Foreground CEO Portrait */}
+                <div className="absolute bottom-0 right-0 lg:bottom-0 lg:-mb-12 flex justify-end z-10 opacity-100 pointer-events-none w-[120%] -mr-[10%] xl:-mr-[20%]">
+                  <img
+                    src="/images/ceo-profile.png"
+                    alt="CEO Lee Kyeong Hoon"
+                    className="w-full max-w-[420px] object-contain drop-shadow-2xl translate-x-8 sm:translate-x-12 lg:translate-x-16 xl:translate-x-20"
+                  />
+                </div>
               </div>
             </div>
 

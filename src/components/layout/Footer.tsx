@@ -11,11 +11,11 @@ export default function Footer() {
           <p>{footer.address}</p>
 
           <p>
-            CEO: {footer.ceo} · Phone: {footer.phone}
+            CEO: {footer.ceo}
           </p>
 
           <p>
-            Business License: {footer.bizNo} · Mail Order License: {footer.mailOrderNo}
+            Business License: {footer.bizNo}
           </p>
 
           <p>

@@ -77,36 +77,77 @@ export default async function ProjectPage({ params }: PageProps) {
                                     <span className="w-8 h-8 rounded-full bg-yellow-400 flex items-center justify-center text-sm">💡</span>
                                     About the Project
                                 </h2>
-                                <p className="mb-6">
-                                    <strong className="text-black">{project.title}</strong> 프로젝트에 오신 것을 환영합니다. BEEHIVE와 함께 상상을 현실로 만들어가는 소중한 발걸음입니다.
-                                    이 프로젝트는 단순한 아이디어를 넘어, 실현 가능한 가치와 뜻깊은 경험을 공유하기 위해 기획되었습니다.
-                                </p>
+                                {project.id === 'product-1' ? (
+                                    <>
+                                        <p className="mb-6 whitespace-pre-line">
+                                            비즈로 만든 핸드메이드 액세서리를 판매하는 프로젝트입니다.
+                                            팔찌·반지·키링 등 다양한 디자인을
+                                            직접 고른 컬러 조합으로 만나볼 수 있습니다.
+                                        </p>
 
-                                <div className="bg-gray-50 border border-gray-200 p-8 md:p-10 rounded-3xl my-12 shadow-sm">
-                                    <h3 className="text-2xl font-bold text-black mb-6 flex items-center gap-3">
-                                        <div className="w-1.5 h-6 bg-yellow-400 rounded-full" />
-                                        프로젝트의 특징
-                                    </h3>
-                                    <ul className="space-y-4 text-gray-700 list-none pl-0">
-                                        <li className="flex items-start gap-3">
-                                            <span className="text-yellow-500 font-bold mt-1">✓</span>
-                                            <span>오직 BEEHIVE에서만 만날 수 있는 특별한 구성입니다.</span>
-                                        </li>
-                                        <li className="flex items-start gap-3">
-                                            <span className="text-yellow-500 font-bold mt-1">✓</span>
-                                            <span>초보자부터 전문가까지 쉽게 참여할 수 있도록 체계적인 가이드를 제공합니다.</span>
-                                        </li>
-                                        <li className="flex items-start gap-3">
-                                            <span className="text-yellow-500 font-bold mt-1">✓</span>
-                                            <span>함께 성장하고 응원하는 든든한 커뮤니티 네트워킹을 지원합니다.</span>
-                                        </li>
-                                    </ul>
-                                </div>
+                                        <div className="bg-yellow-50/50 border border-yellow-100 p-8 md:p-10 rounded-3xl my-12 shadow-sm">
+                                            <h3 className="text-2xl font-bold text-black mb-6 flex items-center gap-3">
+                                                <div className="w-1.5 h-6 bg-yellow-400 rounded-full" />
+                                                프로젝트의 특징
+                                            </h3>
+                                            <ul className="space-y-4 text-gray-800 list-none pl-0">
+                                                <li className="flex items-start gap-3">
+                                                    <span className="text-yellow-500 font-bold mt-1">✓</span>
+                                                    <span>팔찌·반지·키링 등 비즈 액세서리 판매</span>
+                                                </li>
+                                                <li className="flex items-start gap-3">
+                                                    <span className="text-yellow-500 font-bold mt-1">✓</span>
+                                                    <span>컬러 조합과 디자인 선택 가능한 핸드메이드 제품</span>
+                                                </li>
+                                                <li className="flex items-start gap-3">
+                                                    <span className="text-yellow-500 font-bold mt-1">✓</span>
+                                                    <span>3,000–7,000원 내 아이템별 가격 구성</span>
+                                                </li>
+                                                <li className="flex items-start gap-3">
+                                                    <span className="text-yellow-500 font-bold mt-1">✓</span>
+                                                    <span>합정·홍대 인근 픽업 또는 현장 판매 예정</span>
+                                                </li>
+                                            </ul>
+                                        </div>
 
-                                <p className="text-gray-600">
-                                    많은 기대와 응원 부탁드리며, 후원자님들께 그 이상의 가치와 완성도로 보답하겠습니다.
-                                    지금 바로 참여하여 새로운 변화를 경험해 보세요!
-                                </p>
+                                        <p className="text-gray-600 font-medium">
+                                            작은 비즈로 완성한, 나만의 취향 한 조각
+                                        </p>
+                                    </>
+                                ) : (
+                                    <>
+                                        <p className="mb-6">
+                                            <strong className="text-black">{project.title}</strong> 프로젝트에 오신 것을 환영합니다. BEEHIVE와 함께 상상을 현실로 만들어가는 소중한 발걸음입니다.
+                                            이 프로젝트는 단순한 아이디어를 넘어, 실현 가능한 가치와 뜻깊은 경험을 공유하기 위해 기획되었습니다.
+                                        </p>
+
+                                        <div className="bg-gray-50 border border-gray-200 p-8 md:p-10 rounded-3xl my-12 shadow-sm">
+                                            <h3 className="text-2xl font-bold text-black mb-6 flex items-center gap-3">
+                                                <div className="w-1.5 h-6 bg-yellow-400 rounded-full" />
+                                                프로젝트의 특징
+                                            </h3>
+                                            <ul className="space-y-4 text-gray-700 list-none pl-0">
+                                                <li className="flex items-start gap-3">
+                                                    <span className="text-yellow-500 font-bold mt-1">✓</span>
+                                                    <span>오직 BEEHIVE에서만 만날 수 있는 특별한 구성입니다.</span>
+                                                </li>
+                                                <li className="flex items-start gap-3">
+                                                    <span className="text-yellow-500 font-bold mt-1">✓</span>
+                                                    <span>초보자부터 전문가까지 쉽게 참여할 수 있도록 체계적인 가이드를 제공합니다.</span>
+                                                </li>
+                                                <li className="flex items-start gap-3">
+                                                    <span className="text-yellow-500 font-bold mt-1">✓</span>
+                                                    <span>함께 성장하고 응원하는 든든한 커뮤니티 네트워킹을 지원합니다.</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <p className="text-gray-600">
+                                            많은 기대와 응원 부탁드리며, 후원자님들께 그 이상의 가치와 완성도로 보답하겠습니다.
+                                            지금 바로 참여하여 새로운 변화를 경험해 보세요!
+                                        </p>
+                                    </>
+                                )}
                             </div>
 
                             {/* Image Showcase */}
@@ -160,15 +201,7 @@ export default async function ProjectPage({ params }: PageProps) {
                                         </div>
                                     </div>
 
-                                    {/* Action Buttons */}
-                                    <div className="pt-8 space-y-4">
-                                        <button className="w-full bg-black text-white font-bold text-lg py-5 rounded-2xl shadow-lg hover:shadow-xl hover:bg-gray-900 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2">
-                                            프로젝트 후원하기
-                                        </button>
-                                        <button className="w-full bg-white text-black font-bold text-lg py-5 rounded-2xl shadow-sm border-2 border-gray-200 hover:border-black transition-colors duration-200 flex items-center justify-center gap-2">
-                                            <span className="text-yellow-400 text-xl">♥</span> 관심 프로젝트 추가
-                                        </button>
-                                    </div>
+
 
                                     {/* Creator Profile */}
                                     <div className="pt-8 mt-2 border-t border-gray-100 flex items-center gap-4">

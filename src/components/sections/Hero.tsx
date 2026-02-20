@@ -119,8 +119,8 @@ export default function Hero() {
               className="z-10 w-full"
             >
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-black leading-[1.3] md:leading-[1.3] tracking-tight break-keep">
-                사랑받는 IT 비즈니스를 향한 첫 스텝,<br />
-                <span className="text-yellow-600">BEEHIVE</span> 입니다.
+                좋은 아이디어가 멈추지 않도록,<br />
+                <span className="text-yellow-600">BEEHIVE</span>가 함께합니다.
               </h1>
             </motion.div>
 
@@ -132,8 +132,8 @@ export default function Hero() {
               className="mt-8 sm:mt-10 max-w-2xl mx-auto z-10"
             >
               <p className="text-[14px] md:text-[16px] text-gray-700 font-bold leading-relaxed break-keep">
-                시장검증, 프로덕트 개발, 마케팅까지 모두 내재화된 인력으로,<br className="hidden md:block" />
-                단순한 플랫폼이 아닌 비즈니스 파트너로 함께합니다.
+                시장 검증에서 제품화, 그리고 시장 확장까지.<br className="hidden md:block" />
+                우리는 성장을 함께 만드는 비즈니스 파트너입니다.
               </p>
             </motion.div>
 
