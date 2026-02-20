@@ -38,10 +38,10 @@ export default function Banner() {
   if (total === 0) return null;
 
   return (
-    <section className="pt-6">
+    <section className="pt-6 bg-gray-50">
       <Container>
         <div
-          className="relative overflow-hidden rounded-3xl border-2 border-yellow-500/30"
+          className="relative overflow-hidden rounded-3xl border border-gray-200 shadow-[0_8px_30px_rgb(0,0,0,0.06)]"
           onMouseEnter={() => (pausedRef.current = true)}
           onMouseLeave={() => (pausedRef.current = false)}
         >
@@ -95,7 +95,7 @@ export default function Banner() {
                       {cta ? (
                         <a
                           href={cta.href}
-                          className="mt-6 inline-flex rounded-full bg-yellow-400 px-6 py-3 text-sm font-bold text-black hover:bg-yellow-300 transition-all hover:scale-105"
+                          className="mt-6 inline-flex rounded-full bg-yellow-400 px-6 py-3 text-sm font-black text-black hover:bg-yellow-300 shadow-lg transition-all hover:scale-105"
                         >
                           {cta.label}
                         </a>

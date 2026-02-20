@@ -3,14 +3,14 @@ import { site } from '@/content/site';
 
 export default function Contact() {
   return (
-    <section id="contact" className="border-t border-yellow-500/20 py-24 bg-black">
+    <section id="contact" className="border-t border-gray-200 py-24 bg-gray-50">
       <Container>
-        <h2 className="text-3xl font-bold text-yellow-400">{site.contact.title}</h2>
-        <p className="mt-6 max-w-2xl text-white/70 text-lg">{site.contact.note}</p>
+        <h2 className="text-3xl font-black text-black">{site.contact.title}</h2>
+        <p className="mt-6 max-w-2xl text-gray-600 font-medium text-lg">{site.contact.note}</p>
 
         <div className="mt-10">
           <a
-            className="inline-flex rounded-full bg-yellow-400 px-8 py-4 text-base font-bold text-black hover:bg-yellow-300 transition-all hover:scale-105 shadow-lg shadow-yellow-500/20"
+            className="inline-flex rounded-full bg-black px-8 py-4 text-base font-bold text-white hover:bg-gray-800 transition-all hover:scale-105 shadow-md active:scale-95"
             href={`mailto:${site.contact.email}`}
           >
             {site.contact.email}

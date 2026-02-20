@@ -9,7 +9,7 @@ import Stats from '@/components/sections/Stats';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white text-black">
+    <main className="min-h-screen bg-gray-50 text-gray-900 selection:bg-yellow-400 selection:text-black">
       <Header />
       <Hero />
       <Explore /> {/* 오마이컴퍼니 스타일 핵심 */}

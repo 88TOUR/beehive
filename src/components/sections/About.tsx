@@ -25,7 +25,7 @@ const stagger: Variants = {
 
 export default function About() {
   return (
-    <section id="about" className="relative bg-black pt-24 sm:pt-32 overflow-hidden">
+    <section id="about" className="relative bg-white pt-24 sm:pt-32 overflow-hidden text-black">
       {/* Honey Drip Decoration */}
       <HoneyDrip className="absolute top-0 right-0 w-[500px] sm:w-[600px] md:w-[800px] z-20 opacity-90" />
 
@@ -47,15 +47,15 @@ export default function About() {
             <span className="text-yellow-400 font-bold uppercase tracking-widest text-xs mb-4 block">
               Introduction
             </span>
-            <h2 className="text-4xl sm:text-5xl font-bold text-white leading-tight tracking-tight">
+            <h2 className="text-4xl sm:text-5xl font-black text-black leading-tight tracking-tight">
               경험 중심<br />크라우드펀딩 플랫폼<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-200">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-yellow-400">
                 BEEHIVE
               </span>입니다.
             </h2>
           </motion.div>
           <motion.div variants={fadeInUp} className="lg:pt-8">
-            <p className="text-xl sm:text-2xl text-white/80 leading-relaxed font-light">
+            <p className="text-xl sm:text-2xl text-gray-700 leading-relaxed font-bold break-keep">
               {site.about.intro}
             </p>
           </motion.div>
@@ -116,7 +116,7 @@ export default function About() {
       </div>
 
       {/* Problems row — horizontal cards below the banner */}
-      <div className="bg-black">
+      <div className="bg-gray-50 border-b border-gray-200">
         <Container className="py-10 sm:py-14">
           <motion.div
             initial="hidden"
@@ -130,12 +130,12 @@ export default function About() {
                 key={idx}
                 variants={fadeInUp}
                 whileHover={{ y: -4 }}
-                className="group flex items-center gap-4 p-5 sm:p-6 rounded-2xl bg-white/[0.03] border border-white/10 transition-all hover:bg-white/[0.06] hover:border-yellow-500/30"
+                className="group flex items-center gap-4 p-5 sm:p-6 rounded-2xl bg-white border border-gray-200 shadow-sm transition-all hover:shadow-md hover:border-yellow-400 cursor-default"
               >
-                <span className="flex-none flex h-10 w-10 items-center justify-center rounded-full bg-yellow-500/10 text-yellow-500 text-sm font-bold border border-yellow-500/20 group-hover:bg-yellow-500 group-hover:text-black transition-colors duration-300">
+                <span className="flex-none flex h-10 w-10 items-center justify-center rounded-full bg-yellow-400/20 text-yellow-600 text-sm font-bold border border-yellow-400/30 group-hover:bg-yellow-400 group-hover:text-black transition-colors duration-300">
                   {idx + 1}
                 </span>
-                <p className="text-sm sm:text-base font-medium text-white/90 group-hover:text-white transition-colors break-keep">
+                <p className="text-sm sm:text-base font-bold text-gray-800 group-hover:text-black transition-colors break-keep">
                   {prob}
                 </p>
               </motion.div>
@@ -210,31 +210,31 @@ export default function About() {
               variants={fadeInUp}
               className="relative py-2"
             >
-              <h4 className="text-sm font-bold text-yellow-500 uppercase tracking-widest mb-3">Our Mission</h4>
-              <div className="text-xl sm:text-2xl font-bold text-white leading-tight">
-                From <span className="text-white/40 line-through decoration-yellow-500/50">Abstract</span> Idea<br />
-                To <span className="text-yellow-400">Concrete</span> Reality.
+              <h4 className="text-sm font-black text-yellow-500 uppercase tracking-widest mb-3">Our Mission</h4>
+              <div className="text-xl sm:text-2xl font-black text-black leading-tight">
+                From <span className="text-gray-400 line-through decoration-yellow-500/50">Abstract</span> Idea<br />
+                To <span className="text-yellow-500 bg-yellow-50 px-2 py-0.5 rounded-lg border border-yellow-200">Concrete</span> Reality.
               </div>
             </motion.div>
 
             {/* Solution Block with keyword pills */}
             <motion.div
               variants={fadeInUp}
-              className="relative p-6 sm:p-8 rounded-2xl border border-white/10 bg-white/[0.03]"
+              className="relative p-6 sm:p-8 rounded-2xl border border-gray-200 bg-white shadow-sm"
             >
-              <h3 className="text-lg font-bold text-white mb-3 break-keep">
-                우리가 하는 일은 <span className="text-yellow-400">단순</span>합니다.
+              <h3 className="text-lg font-black text-black mb-3 break-keep">
+                우리가 하는 일은 <span className="text-yellow-500">단순</span>합니다.
               </h3>
-              <p className="text-sm sm:text-base text-white/70 leading-relaxed break-keep">
+              <p className="text-sm sm:text-base text-gray-600 font-bold leading-relaxed break-keep">
                 아이디어를 혼자서 하지 않게 만드는 것! BEEHIVE는 펀딩·콘텐츠·커뮤니티를 하나의 흐름으로 묶어 초보자도 실제로 실행 가능한 구조를 제공합니다.
               </p>
 
               {/* Keyword pills inside solution block */}
-              <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap gap-3">
+              <div className="mt-6 pt-5 border-t border-gray-100 flex flex-wrap gap-3">
                 {site.about.vision.keyword.split('·').map((k) => (
                   <span
                     key={k}
-                    className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:bg-yellow-400 hover:text-black hover:border-yellow-400 hover:scale-105 cursor-default"
+                    className="inline-flex items-center justify-center rounded-full border border-gray-200 bg-gray-50 px-5 py-2.5 text-sm font-bold text-black transition-all hover:bg-yellow-400 hover:text-black hover:border-yellow-400 hover:scale-105 cursor-default shadow-sm"
                   >
                     #{k.trim()}
                   </span>
@@ -267,17 +267,17 @@ export default function About() {
             </motion.span>
 
             <motion.div variants={fadeInUp} className="space-y-6">
-              <p className="text-2xl sm:text-3xl font-bold text-white leading-snug break-keep">
-                <span className="text-yellow-400">BEEHIVE</span>는 꿈을 키워주는 회사가 아닌,<br />
+              <p className="text-2xl sm:text-3xl font-black text-black leading-snug break-keep">
+                <span className="text-yellow-500">BEEHIVE</span>는 꿈을 키워주는 회사가 아닌,<br />
                 상상으로만 남아있던 아이디어를 실현할 수 있는 플랫폼이 되고자 합니다.
               </p>
 
-              <p className="text-lg sm:text-xl text-white/60 leading-relaxed font-light">
+              <p className="text-lg sm:text-xl text-gray-700 leading-relaxed font-bold">
                 잘 되면 다음 단계로,<br />
                 안 되면 이유를 알 수 있게.
               </p>
 
-              <p className="text-lg sm:text-xl text-white/60 leading-relaxed font-light">
+              <p className="text-lg sm:text-xl text-gray-700 leading-relaxed font-bold">
                 그렇게 시도 자체의 허들을 낮추는 것이<br />
                 우리 BEEHIVE의 역할입니다.
               </p>

@@ -21,7 +21,18 @@ export default function Stats() {
 
     return (
         <div ref={sectionRef} className="relative h-[200vh]">
-            <section className="sticky top-0 h-screen flex items-center bg-black overflow-hidden">
+            <section className="sticky top-0 h-screen flex items-center bg-white border-b border-gray-200 overflow-hidden">
+                {/* Photographic Background with Frosted Overlays */}
+                <div className="absolute inset-0 z-0 pointer-events-none">
+                    <img
+                        src="/images/banner-1.jpg"
+                        alt="Stats Background"
+                        className="w-full h-full object-cover opacity-15 grayscale"
+                    />
+                    <div className="absolute inset-0 bg-white/80 backdrop-blur-[3px]" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-white via-white/60 to-white/90" />
+                </div>
+
                 <Container>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                         {/* Left: Title & Descriptions */}
@@ -30,7 +41,7 @@ export default function Stats() {
                                 initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                className="text-3xl sm:text-4xl md:text-5xl font-bold text-white whitespace-pre-line leading-tight mb-8 sm:mb-12"
+                                className="text-3xl sm:text-4xl md:text-5xl font-black text-black whitespace-pre-line leading-tight mb-8 sm:mb-12"
                             >
                                 {stats.title}
                             </motion.h2>
@@ -44,10 +55,10 @@ export default function Stats() {
                                         viewport={{ once: true }}
                                         transition={{ delay: idx * 0.1 }}
                                     >
-                                        <div className="text-[10px] sm:text-sm font-medium text-white/50 mb-1 sm:mb-2">
+                                        <div className="text-[10px] sm:text-sm font-bold text-gray-500 mb-1 sm:mb-2 uppercase tracking-wide">
                                             {item.label}
                                         </div>
-                                        <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
+                                        <div className="text-2xl sm:text-3xl md:text-4xl font-black text-black">
                                             {item.value}
                                         </div>
                                     </motion.div>
@@ -60,12 +71,12 @@ export default function Stats() {
                             {/* Rising Trend Line SVG */}
                             <svg
                                 viewBox="0 0 400 200"
-                                className="w-full h-full text-yellow-500 overflow-visible"
+                                className="w-full h-full text-yellow-500 overflow-visible drop-shadow-lg"
                                 preserveAspectRatio="none"
                             >
                                 <defs>
                                     <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stopColor="currentColor" stopOpacity="0.2" />
+                                        <stop offset="0%" stopColor="currentColor" stopOpacity="0.3" />
                                         <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
                                     </linearGradient>
                                 </defs>
@@ -96,8 +107,10 @@ export default function Stats() {
                                         key={i}
                                         cx={point.cx}
                                         cy={point.cy}
-                                        r="3"
+                                        r="4"
                                         fill="white"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
                                         style={{ scale: pointProgress }}
                                     />
                                 ))}
@@ -114,7 +127,7 @@ export default function Stats() {
                                 />
                             </svg>
 
-                            <div className="absolute bottom-4 right-0 text-xs text-white/30">
+                            <div className="absolute bottom-4 right-0 text-xs font-bold text-gray-400">
                                 * 2025 BEEHIVE 내부 데이터 기준
                             </div>
                         </div>

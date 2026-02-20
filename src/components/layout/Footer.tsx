@@ -3,10 +3,10 @@ import { footer } from '@/content/site';
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-black/10 bg-white py-10 text-sm text-black/60">
+    <footer className="mt-24 border-t border-gray-100 bg-white py-12 text-sm text-gray-500">
       <Container>
         <div className="space-y-3 leading-relaxed">
-          <div className="text-black/70 font-medium">{footer.company}</div>
+          <div className="text-gray-800 font-bold mb-6">{footer.company}</div>
 
           <p>{footer.address}</p>
 
@@ -25,8 +25,8 @@ export default function Footer() {
             </a>
           </p>
 
-          <p className="pt-2 text-xs text-black/50">{footer.disclaimer}</p>
-          <p className="pt-3 text-xs text-black/40">{footer.copyright}</p>
+          <p className="pt-4 text-xs text-gray-400">{footer.disclaimer}</p>
+          <p className="pt-2 text-xs text-gray-400 font-medium">{footer.copyright}</p>
         </div>
       </Container>
     </footer>

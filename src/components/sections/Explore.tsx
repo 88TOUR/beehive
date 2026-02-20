@@ -58,24 +58,24 @@ export default function Explore() {
   // Horizontal scroll logic
   // 전체 너비 계산이 필요하지만, 대략적으로 items 갯수에 비례하게 설정하거나
   // 100% -> -100% 로 이동하되, 마지막 아이템이 화면에 걸치도록 조정
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-75%"]);
+  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
 
   return (
-    <section id="works" className="bg-black relative">
+    <section id="works" className="bg-gray-50 relative border-b border-gray-200">
       {/* 
         Sticky Scroll Container 
-        높이를 크게 주어 스크롤 영역 확보 (ex: 300vh)
+        높이를 크게 주어 스크롤 영역 확보 (ex: 200vh)
         내부 컨텐츠는 sticky로 고정
       */}
-      <div ref={targetRef} className="h-[300vh] relative">
+      <div ref={targetRef} className="h-[200vh] relative">
         <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden">
 
           <Container>
             <div className="mb-8 md:mb-12">
-              <div className="inline-flex items-center gap-2 rounded-full bg-yellow-400/10 px-3 py-1 text-xs text-yellow-400 font-bold mb-4">
+              <div className="inline-flex items-center gap-2 rounded-full bg-yellow-400 px-4 py-1.5 text-xs text-black font-bold mb-4 shadow-sm">
                 <span>with BEEHIVE</span>
               </div>
-              <h2 className="text-3xl font-bold text-yellow-400 md:text-5xl">
+              <h2 className="text-3xl font-black text-black md:text-5xl">
                 아이디어가 펀딩으로<br className="md:hidden" /> 이어지는 프로젝트
               </h2>
 
@@ -89,10 +89,10 @@ export default function Explore() {
                       type="button"
                       onClick={() => setActiveTab(t)}
                       className={[
-                        'rounded-full border px-4 py-2 text-sm transition font-bold',
+                        'rounded-full border px-5 py-2.5 text-sm transition-all font-bold',
                         active
-                          ? 'border-yellow-400 bg-yellow-400 text-black'
-                          : 'border-yellow-400/30 bg-yellow-400/5 text-white/70 hover:bg-yellow-400/10',
+                          ? 'border-yellow-400 bg-yellow-400 text-black shadow-md'
+                          : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50 hover:border-gray-300 hover:text-black',
                       ].join(' ')}
                     >
                       {t}
@@ -116,17 +116,17 @@ export default function Explore() {
                   className="w-[280px] sm:w-[320px] flex-none group"
                 >
                   {/* Image Area */}
-                  <div className="relative overflow-hidden rounded-xl bg-gray-900 border border-white/10 aspect-[4/3]">
+                  <div className="relative overflow-hidden rounded-2xl bg-white border border-gray-200 aspect-[4/3] shadow-sm">
                     <a href={it.href ?? '#'} className="block h-full w-full">
                       <img
                         src={it.image}
                         alt={it.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     </a>
                     <button
                       type="button"
-                      className="absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-black/50 text-white backdrop-blur hover:bg-yellow-400 hover:text-black transition-colors"
+                      className="absolute bottom-4 right-4 grid h-10 w-10 place-items-center rounded-full bg-white text-gray-400 shadow-md hover:bg-yellow-400 hover:text-black transition-colors"
                       aria-label="like"
                     >
                       ♡
@@ -134,23 +134,23 @@ export default function Explore() {
                   </div>
 
                   {/* Content Area */}
-                  <div className="mt-4 flex flex-col gap-1">
+                  <div className="mt-5 flex flex-col gap-1.5 px-2">
                     {/* Badge / Creator */}
-                    <div className="text-xs font-bold text-white/60 mb-1">
+                    <div className="text-xs font-bold text-gray-500 mb-1 uppercase tracking-wider">
                       {it.creator || it.type || activeTab}
                     </div>
 
                     {/* Title */}
                     <a href={it.href ?? '#'} className="block">
-                      <h3 className="text-xl font-bold leading-tight text-white group-hover:text-yellow-400 transition-colors line-clamp-2">
+                      <h3 className="text-xl font-bold leading-tight text-black group-hover:text-yellow-500 transition-colors line-clamp-2">
                         {it.title}
                       </h3>
                     </a>
 
                     {/* Percent & Amount */}
                     <div className="mt-3 flex items-baseline gap-2">
-                      <span className="text-xl font-black text-red-500">{it.percent}%</span>
-                      <span className="text-sm font-bold text-white/40">달성</span>
+                      <span className="text-2xl font-black text-red-500">{it.percent}%</span>
+                      <span className="text-sm font-bold text-gray-400">달성</span>
                     </div>
                   </div>
                 </div>

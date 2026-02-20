@@ -4,12 +4,12 @@ import { motion } from 'framer-motion';
 
 export default function VisionBackground() {
     return (
-        <div className="absolute inset-0 overflow-hidden pointer-events-none bg-black">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none bg-gray-50">
             {/* Top Fade Mask */}
-            <div className="absolute inset-0 z-10 bg-gradient-to-b from-black via-transparent to-transparent h-64" />
+            <div className="absolute inset-0 z-10 bg-gradient-to-b from-gray-50 via-transparent to-transparent h-64" />
 
             {/* Hexagonal Grid Pattern */}
-            <svg className="absolute inset-0 w-full h-full opacity-40" xmlns="http://www.w3.org/2000/svg">
+            <svg className="absolute inset-0 w-full h-full opacity-20" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                     <pattern
                         id="hexagons"
@@ -47,7 +47,7 @@ export default function VisionBackground() {
                     repeat: Infinity,
                     ease: "linear",
                 }}
-                className="absolute top-0 left-0 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.15)_0%,transparent_70%)] rounded-full blur-[120px]"
+                className="absolute top-0 left-0 w-[800px] h-[800px] bg-[radial-gradient(circle_at_center,rgba(250,204,21,0.2)_0%,transparent_70%)] rounded-full blur-[120px]"
             />
 
             <motion.div
@@ -61,7 +61,7 @@ export default function VisionBackground() {
                     repeat: Infinity,
                     ease: "linear",
                 }}
-                className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,rgba(245,230,171,0.1)_0%,transparent_70%)] rounded-full blur-[100px]"
+                className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[radial-gradient(circle_at_center,rgba(250,204,21,0.15)_0%,transparent_70%)] rounded-full blur-[100px]"
             />
 
             {/* Floating Metallic Highlights */}
@@ -74,7 +74,7 @@ export default function VisionBackground() {
                     repeat: Infinity,
                     ease: "linear",
                 }}
-                className="absolute inset-0 bg-[linear-gradient(45deg,transparent_45%,rgba(212,175,55,0.12)_50%,transparent_55%)] bg-[length:200%_200%] pointer-events-none"
+                className="absolute inset-0 bg-[linear-gradient(45deg,transparent_45%,rgba(212,175,55,0.08)_50%,transparent_55%)] bg-[length:200%_200%] pointer-events-none"
             />
         </div>
     );

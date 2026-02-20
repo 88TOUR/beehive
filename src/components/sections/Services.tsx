@@ -42,7 +42,7 @@ export default function Services() {
   const opacityIn = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
 
   return (
-    <section ref={containerRef} id="services" className="bg-black py-24 sm:py-32 md:py-48 relative overflow-hidden">
+    <section ref={containerRef} id="services" className="bg-white py-24 sm:py-32 md:py-48 relative overflow-hidden border-b border-gray-200">
       <Container>
         <div className="flex flex-col lg:flex-row-reverse items-center gap-16 lg:gap-24">
 
@@ -89,13 +89,13 @@ export default function Services() {
                   d="M -180 -250 L 160 -80 M 160 -80 L 180 150 M -100 -100 L -60 120 M -60 120 L -200 180 M 180 150 L 80 320 M -120 -310 L 40 -320"
                   stroke="#eab308"
                   strokeWidth="0.5"
-                  strokeOpacity="0.15"
+                  strokeOpacity="0.3"
                   strokeDasharray="4 4"
                 />
               </svg>
 
               {/* Radial ambient light (Yellow) */}
-              <div className="absolute inset-0 bg-radial-gradient from-yellow-500/10 to-transparent blur-[130px] pointer-events-none" />
+              <div className="absolute inset-0 bg-radial-gradient from-yellow-100/50 to-transparent blur-[130px] pointer-events-none" />
             </motion.div>
           </div>
 
@@ -118,7 +118,7 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="text-2xl sm:text-3xl font-bold text-white leading-snug whitespace-pre-line"
+                className="text-2xl sm:text-3xl font-black text-black leading-snug whitespace-pre-line"
               >
                 {site.services.headline}
               </motion.h2>
@@ -136,13 +136,13 @@ export default function Services() {
                   className="space-y-3 group"
                 >
                   <h3
-                    className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-yellow-500 transition-all duration-500"
+                    className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight text-yellow-500 transition-all duration-500"
                   >
                     {item.title}
                   </h3>
                   <div className="space-y-2">
                     {item.bullets?.map((bullet, i) => (
-                      <p key={i} className="text-sm sm:text-base text-white/60 leading-relaxed max-w-lg transition-colors duration-300 group-hover:text-white/90">
+                      <p key={i} className="text-sm sm:text-base text-gray-600 font-medium leading-relaxed max-w-lg transition-colors duration-300 group-hover:text-black">
                         • {bullet}
                       </p>
                     ))}
