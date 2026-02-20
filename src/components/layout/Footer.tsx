@@ -3,7 +3,7 @@ import { footer } from '@/content/site';
 
 export default function Footer() {
   return (
-    <footer className="mt-24 border-t border-gray-100 bg-white py-12 text-sm text-gray-500">
+    <footer className="mt-24 border-t border-yellow-200 bg-white py-12 text-sm text-gray-600">
       <Container>
         <div className="space-y-3 leading-relaxed">
           <div className="text-gray-800 font-bold mb-6">{footer.company}</div>

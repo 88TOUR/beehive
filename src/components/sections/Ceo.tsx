@@ -14,10 +14,10 @@ export default function Ceo() {
         <img
           src="/images/banner-3.jpg"
           alt="CEO Background"
-          className="w-full h-full object-cover opacity-20 grayscale"
+          className="w-full h-full object-cover opacity-20 sepia-[.3]"
         />
-        <div className="absolute inset-0 bg-gray-50/85 backdrop-blur-[2px]" />
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-50/90 via-gray-50/40 to-gray-50/90" />
+        <div className="absolute inset-0 bg-yellow-100/30 backdrop-blur-[3px]" />
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-50/95 via-gray-50/60 to-gray-50/90" />
       </div>
 
       <Container className="relative z-10">

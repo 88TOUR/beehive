@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FFF3D4;
+  --foreground: #3B2205;
 }
 
 @theme inline {
@@ -10,28 +10,43 @@
   --color-foreground: var(--foreground);
   --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
   --font-mono: var(--font-geist-mono);
+
+  /* Vivid Honeybee Theme Overrides */
+
+  /* Replace White with Pale/Light Honey */
+  --color-white: #FFF9E6;
+
+  /* Replace Black with Deep Honeycomb Brown */
+  --color-black: #1C1000;
+
+  /* Gray maps to warm honey/amber/brown tones */
+  --color-gray-50: #FFF3D4;
+  /* Base Light Honey (was gray-50) */
+  --color-gray-100: #FDE8B3;
+  --color-gray-200: #FAD172;
+  /* Borders / Lines */
+  --color-gray-300: #F5B93E;
+  --color-gray-400: #E69D1E;
+  --color-gray-500: #C27D0F;
+  /* Muted text */
+  --color-gray-600: #9E6108;
+  /* Secondary text */
+  --color-gray-700: #7A4705;
+  --color-gray-800: #593303;
+  --color-gray-900: #3B2205;
+  /* Primary dark brown text (was gray-900) */
+
+  /* Yellow maps to Vivid Pollen & Gold */
+  --color-yellow-50: #FFFBEB;
+  --color-yellow-100: #FEF3C7;
+  --color-yellow-200: #FDE68A;
+  --color-yellow-300: #FCD34D;
+  --color-yellow-400: #FFC107;
+  /* Vivid Pollen Yellow Accent */
+  --color-yellow-500: #FF9800;
+  /* Vibrant Amber Hover Accent */
+  --color-yellow-600: #D97706;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-}
-
-:root {
-  --bg: 255 255 255;
-  --fg: 17 24 39;
-  /* slate-900 */
-}
-
-
 
 html,
 body {
@@ -39,6 +54,7 @@ body {
 }
 
 body {
-  background: rgb(var(--bg));
-  color: rgb(var(--fg));
+  background-color: var(--color-gray-50);
+  color: var(--color-gray-900);
+  font-family: var(--font-sans);
 }

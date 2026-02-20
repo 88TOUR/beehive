@@ -15,10 +15,10 @@ export default function Values() {
         <img
           src="/images/meeting.png"
           alt="Values Background"
-          className="w-full h-full object-cover opacity-20 grayscale"
+          className="w-full h-full object-cover opacity-20 sepia-[.3]"
         />
-        <div className="absolute inset-0 bg-gray-50/80 backdrop-blur-[3px]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-gray-50/90 via-gray-50/40 to-gray-50" />
+        <div className="absolute inset-0 bg-yellow-100/30 backdrop-blur-[3px]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-gray-50/90 via-gray-50/40 to-gray-50/60" />
       </div>
 
       <Container className="relative z-10">
@@ -54,8 +54,8 @@ export default function Values() {
                 >
                   {/* Icon Node */}
                   <div className="relative mb-6">
-                    <div className="w-24 h-24 rounded-full bg-white border-2 border-yellow-400 flex items-center justify-center relative z-10 transition-all duration-300 group-hover:bg-yellow-400 group-hover:text-black shadow-md group-hover:shadow-[0_0_20px_rgba(250,204,21,0.5)]">
-                      <Icon size={32} className="text-yellow-500 group-hover:text-black transition-colors" />
+                    <div className="w-24 h-24 rounded-full bg-white/70 backdrop-blur-md border-2 border-yellow-400 flex items-center justify-center relative z-10 transition-all duration-300 group-hover:bg-yellow-400 group-hover:text-black shadow-md group-hover:shadow-[0_0_20px_rgba(250,204,21,0.5)]">
+                      <Icon size={32} className="text-yellow-600 group-hover:text-black transition-colors" />
                     </div>
 
                   </div>

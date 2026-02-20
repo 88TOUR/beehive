@@ -28,7 +28,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur-lg shadow-sm">
+    <header className="sticky top-0 z-50 border-b border-yellow-200 bg-white/90 backdrop-blur-lg shadow-sm">
       <Container>
         <div className="flex h-16 md:h-20 items-center justify-between gap-4">
           <div className="flex items-center">
@@ -84,19 +84,19 @@ export default function Header() {
 
         {/* Mobile Navigation Dropdown */}
         {isOpen && (
-          <div className="border-t border-gray-100 py-4 md:hidden animate-in fade-in slide-in-from-top-2 duration-300">
+          <div className="border-t border-yellow-200 py-4 md:hidden animate-in fade-in slide-in-from-top-2 duration-300">
             <nav className="flex flex-col gap-2">
               {site.nav.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className="px-4 py-3 text-sm font-bold text-gray-600 hover:bg-gray-50 hover:text-black rounded-lg transition-colors"
+                  className="px-4 py-3 text-sm font-bold text-gray-700 hover:bg-yellow-50 hover:text-black rounded-lg transition-colors"
                 >
                   {item.label}
                 </Link>
               ))}
-              <div className="mt-2 px-4 pt-4 border-t border-gray-100 flex flex-col gap-3">
+              <div className="mt-2 px-4 pt-4 border-t border-yellow-100 flex flex-col gap-3">
                 <button
                   onClick={() => {
                     setIsOpen(false);

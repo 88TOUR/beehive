@@ -21,16 +21,16 @@ export default function Stats() {
 
     return (
         <div ref={sectionRef} className="relative h-[200vh]">
-            <section className="sticky top-0 h-screen flex items-center bg-white border-b border-gray-200 overflow-hidden">
+            <section className="sticky top-0 h-screen flex items-center bg-gray-50 border-b border-gray-200 overflow-hidden">
                 {/* Photographic Background with Frosted Overlays */}
                 <div className="absolute inset-0 z-0 pointer-events-none">
                     <img
                         src="/images/banner-1.jpg"
                         alt="Stats Background"
-                        className="w-full h-full object-cover opacity-15 grayscale"
+                        className="w-full h-full object-cover opacity-15 sepia-[.3]"
                     />
-                    <div className="absolute inset-0 bg-white/80 backdrop-blur-[3px]" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-white via-white/60 to-white/90" />
+                    <div className="absolute inset-0 bg-yellow-100/40 backdrop-blur-[3px]" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-gray-50 via-gray-50/70 to-gray-50/90" />
                 </div>
 
                 <Container>
