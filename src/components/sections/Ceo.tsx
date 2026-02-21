@@ -96,8 +96,9 @@ export default function Ceo() {
                   </p>
                 </div>
 
-                <div className={`pt-10 text-3xl text-gray-800 ${yeonwoo.className}`}>
+                <div className={`pt-10 flex items-center gap-4 text-3xl text-gray-800 ${yeonwoo.className}`}>
                   대표 이경훈
+                  <img src="/images/sign.webp" alt="CEO Signature" className="h-16 sm:h-20 opacity-80" />
                 </div>
               </div>
             </div>

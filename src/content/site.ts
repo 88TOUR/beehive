@@ -188,7 +188,7 @@ export const exploreFunding = {
   클래스: [
     {
       id: 'class-6',
-      title: '머신러닝 클래스 <Intro to ML>',
+      title: '<Intro to ML> 처음 보는 데이터도 모델링할 수 있는 머신러닝 클래스',
       creator: 'AI Lab',
       image: '/images/class-6-ml.jpg',
       percent: 45,
@@ -198,7 +198,7 @@ export const exploreFunding = {
     },
     {
       id: 'class-3',
-      title: '<VOYZ> 불어 클래스',
+      title: '<VOYZ> 입문자를 위한 프랑스어 기초 회화 클래스',
       creator: '이태윤',
       image: '/images/class-3.jpg',
       percent: 30,
@@ -210,9 +210,9 @@ export const exploreFunding = {
   프로덕트: [
     {
       id: 'product-1',
-      title: '비즈 팔찌',
+      title: '<후아링> 비즈로 만든 팔찌, 반지, 키링|핸드메이드 액세서리',
       creator: '후아링',
-      image: '/images/product-1.jpeg',
+      image: '/images/product-2.jpeg',
       percent: 74,
       amount: 1240000,
       daysLeft: 12,
@@ -222,7 +222,7 @@ export const exploreFunding = {
   소셜리티: [
     {
       id: 'social-1',
-      title: '밥심이',
+      title: '<밥심이> 인스타툰 굿즈! 키링, 수저 세트, 그릇 세트',
       creator: '밥심 라이프',
       image: '/images/society-1.jpeg',
       percent: 95,
@@ -250,7 +250,7 @@ export const footer = {
   address: '서울 영등포구 국제금융로2길 17 시티플라자 4-7층',
   ceo: '이경훈',
   phone: '02-0000-0000',
-  bizNo: '000-00-00000',
+  bizNo: '112-32-15353',
   mailOrderNo: '제0000-서울○○-0000호',
   email: 'b2hiveee@gmail.com',
   disclaimer:

@@ -38,8 +38,7 @@ export default function About() {
       <Container className="relative z-10">
         <motion.div
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-10%" }}
+          animate="visible"
           variants={stagger}
           className="grid gap-8 lg:grid-cols-2 lg:gap-20 items-start pb-24 sm:pb-32"
         >
@@ -115,8 +114,9 @@ export default function About() {
         </div>
       </div>
 
-      {/* Problems row — horizontal cards below the banner */}
-      <div className="bg-gray-50 border-b border-gray-200">
+      {/* Problems row and Mission Section sharing the same warm background */}
+      <div className="bg-[#FDF9EA]">
+        {/* 1. Problems row (cards) */}
         <Container className="py-10 sm:py-14">
           <motion.div
             initial="hidden"
@@ -143,7 +143,7 @@ export default function About() {
           </motion.div>
         </Container>
 
-        {/* Centered downward arrow connector */}
+        {/* 2. Centered downward arrow connector */}
         <div className="flex justify-center pb-6">
           <motion.div
             initial={{ opacity: 0, y: -10 }}
@@ -178,72 +178,72 @@ export default function About() {
             <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-24 h-8 bg-yellow-400/40 rounded-full blur-xl" />
           </motion.div>
         </div>
-      </div>
 
-      {/* Meeting image + Mission & Solution side-by-side */}
-      <Container className="pb-24 sm:pb-32">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-10%" }}
-          variants={stagger}
-          className="grid gap-8 lg:grid-cols-2 lg:gap-12 items-start"
-        >
-          {/* Left: Meeting image */}
-          <motion.div variants={fadeInUp} className="relative group">
-            <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/50">
-              <Image
-                src="/images/meeting.png"
-                alt="BeeHive Team Meeting"
-                fill
-                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        {/* 3. Meeting image + Mission & Solution side-by-side */}
+        <Container className="pb-24 sm:pb-32">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-10%" }}
+            variants={stagger}
+            className="grid gap-8 lg:grid-cols-2 lg:gap-12 items-start"
+          >
+            {/* Left: Meeting image */}
+            <motion.div variants={fadeInUp} className="relative group">
+              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/50">
+                <Image
+                  src="/images/meeting.png"
+                  alt="BeeHive Team Meeting"
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              </div>
+            </motion.div>
+
+            {/* Right: Mission + Solution stacked */}
+            <div className="space-y-6">
+              {/* Mission Block — plain text, no card */}
+              <motion.div
+                variants={fadeInUp}
+                className="relative py-2"
+              >
+                <h4 className="text-sm font-black text-yellow-500 uppercase tracking-widest mb-3">Our Mission</h4>
+                <div className="text-xl sm:text-2xl font-black text-black leading-tight">
+                  From <span className="text-gray-400 line-through decoration-yellow-500/50">Abstract</span> Idea<br />
+                  To <span className="text-yellow-500 bg-yellow-50 px-2 py-0.5 rounded-lg border border-yellow-200">Concrete</span> Reality.
+                </div>
+              </motion.div>
+
+              {/* Solution Block with keyword pills */}
+              <motion.div
+                variants={fadeInUp}
+                className="relative p-6 sm:p-8 rounded-2xl border border-gray-200 bg-white shadow-sm"
+              >
+                <h3 className="text-lg font-black text-black mb-3 break-keep">
+                  우리가 하는 일은 <span className="text-yellow-500">단순</span>합니다.
+                </h3>
+                <p className="text-sm sm:text-base text-gray-600 font-bold leading-relaxed break-keep">
+                  아이디어를 혼자서 하지 않게 만드는 것! BEEHIVE는 펀딩·콘텐츠·커뮤니티를 하나의 흐름으로 묶어 초보자도 실제로 실행 가능한 구조를 제공합니다.
+                </p>
+
+                {/* Keyword pills inside solution block */}
+                <div className="mt-6 pt-5 border-t border-gray-100 flex flex-wrap gap-3">
+                  {site.about.vision.keyword.split('·').map((k) => (
+                    <span
+                      key={k}
+                      className="inline-flex items-center justify-center rounded-full border border-gray-200 bg-gray-50 px-5 py-2.5 text-sm font-bold text-black transition-all hover:bg-yellow-400 hover:text-black hover:border-yellow-400 hover:scale-105 cursor-default shadow-sm"
+                    >
+                      #{k.trim()}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
             </div>
           </motion.div>
-
-          {/* Right: Mission + Solution stacked */}
-          <div className="space-y-6">
-            {/* Mission Block — plain text, no card */}
-            <motion.div
-              variants={fadeInUp}
-              className="relative py-2"
-            >
-              <h4 className="text-sm font-black text-yellow-500 uppercase tracking-widest mb-3">Our Mission</h4>
-              <div className="text-xl sm:text-2xl font-black text-black leading-tight">
-                From <span className="text-gray-400 line-through decoration-yellow-500/50">Abstract</span> Idea<br />
-                To <span className="text-yellow-500 bg-yellow-50 px-2 py-0.5 rounded-lg border border-yellow-200">Concrete</span> Reality.
-              </div>
-            </motion.div>
-
-            {/* Solution Block with keyword pills */}
-            <motion.div
-              variants={fadeInUp}
-              className="relative p-6 sm:p-8 rounded-2xl border border-gray-200 bg-white shadow-sm"
-            >
-              <h3 className="text-lg font-black text-black mb-3 break-keep">
-                우리가 하는 일은 <span className="text-yellow-500">단순</span>합니다.
-              </h3>
-              <p className="text-sm sm:text-base text-gray-600 font-bold leading-relaxed break-keep">
-                아이디어를 혼자서 하지 않게 만드는 것! BEEHIVE는 펀딩·콘텐츠·커뮤니티를 하나의 흐름으로 묶어 초보자도 실제로 실행 가능한 구조를 제공합니다.
-              </p>
-
-              {/* Keyword pills inside solution block */}
-              <div className="mt-6 pt-5 border-t border-gray-100 flex flex-wrap gap-3">
-                {site.about.vision.keyword.split('·').map((k) => (
-                  <span
-                    key={k}
-                    className="inline-flex items-center justify-center rounded-full border border-gray-200 bg-gray-50 px-5 py-2.5 text-sm font-bold text-black transition-all hover:bg-yellow-400 hover:text-black hover:border-yellow-400 hover:scale-105 cursor-default shadow-sm"
-                  >
-                    #{k.trim()}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          </div>
-        </motion.div>
-      </Container>
+        </Container>
+      </div>
 
       {/* ─────────────────────────────────────────────
           3. BRAND VISION — Editorial poetic layout
